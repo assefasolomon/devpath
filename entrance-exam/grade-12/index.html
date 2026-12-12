@@ -3,78 +3,47 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Grade 12 — Entrance Exam | Freelance Skills Hub</title>
-  <link rel="stylesheet" href="../../css/brand.css">
-  <link rel="stylesheet" href="/css/lesson-responsive.css">
+  <title>Grade 12 - Entrance Exam | Freelance Skills Hub</title>
+  <link rel="stylesheet" href="../../../css/brand.css">
   <style>
-    body{background:#F8FAFC}
-    .g12-hero{background:linear-gradient(135deg,#0F172A 0%,#14532D 100%);padding:3rem 2rem 3.5rem;color:#fff;position:relative;overflow:hidden}
-    .g12-hero::before{content:'';position:absolute;top:-50%;right:-20%;width:600px;height:600px;background:radial-gradient(circle,rgba(22,163,74,.18),transparent 70%);border-radius:50%;pointer-events:none}
-    .g12-hero-inner{max-width:1100px;margin:0 auto;position:relative;z-index:1}
-    .g12-hero h1{font-size:2.25rem;font-weight:900;color:#fff;margin-bottom:.5rem;letter-spacing:-.02em}
-    .g12-hero p{color:rgba(255,255,255,.72);font-size:1rem;line-height:1.7;max-width:680px;margin:0}
-    .wrap{max-width:1100px;margin:0 auto;padding:3rem 2rem}
-    .breadcrumb{display:flex;gap:6px;font-size:.82rem;color:var(--text-muted,#64748b);margin-bottom:2rem;flex-wrap:wrap}
-    .breadcrumb a{color:#16A34A;text-decoration:none}
-    .breadcrumb a:hover{text-decoration:underline}
-    .stream-card{background:#fff;border:1.5px solid #e2e8f0;border-radius:20px;padding:2rem;margin-bottom:1.75rem;transition:all .2s ease}
-    .stream-card:hover{border-color:#16A34A;box-shadow:0 8px 28px rgba(22,163,74,.10)}
-    .stream-header{display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem;flex-wrap:wrap}
-    .stream-icon{width:60px;height:60px;border-radius:16px;background:linear-gradient(135deg,#14532D,#16A34A);display:flex;align-items:center;justify-content:center;font-size:1.9rem;flex-shrink:0;color:#fff}
-    .stream-info{flex:1;min-width:220px}
-    .stream-title{font-size:1.35rem;font-weight:900;color:#0f172a;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin-bottom:.35rem}
-    .stream-badge{display:inline-flex;align-items:center;gap:4px;font-size:.68rem;font-weight:700;padding:3px 10px;border-radius:999px;letter-spacing:.03em}
-    .stream-badge.complete{color:#166534;background:#DCFCE7}
-    .stream-badge.partial{color:#92400E;background:#FEF3C7}
-    .stream-badge.building{color:#7C2D12;background:#FFEDD5}
-    .stream-desc{font-size:.88rem;color:#64748b;line-height:1.6;margin:0}
-    .subject-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.75rem}
-    .subject-pill{display:flex;align-items:center;gap:.65rem;padding:.875rem 1.1rem;border:1.5px solid #e2e8f0;border-radius:12px;background:#fff;text-decoration:none;color:inherit;font-size:.85rem;font-weight:600;transition:all .2s ease}
-    .subject-pill.live{cursor:pointer;border-color:#FED7AA;background:linear-gradient(90deg,#fff 0%,#FFF7ED 100%)}
-    .subject-pill.live:hover{border-color:#EA580C;transform:translateY(-2px);box-shadow:0 6px 16px rgba(234,88,12,.15)}
-    .subject-pill.live.done{border-color:#BBF7D0;background:linear-gradient(90deg,#fff 0%,#F0FDF4 100%)}
-    .subject-pill.live.done:hover{border-color:#16A34A;box-shadow:0 6px 16px rgba(22,163,74,.15)}
-    .subject-pill.soon{border-color:#e2e8f0;background:#fff;opacity:.72;cursor:not-allowed}
-    .subject-icon-small{font-size:1.1rem;flex-shrink:0}
-    .subject-name{flex:1;color:#0f172a;font-weight:700}
-    .subject-status{font-size:.72rem;color:#64748b;font-weight:600;flex-shrink:0}
-    .subject-pill.live .subject-status{color:#EA580C}
-    .subject-pill.live.done .subject-status{color:#16A34A}
-    .stream-open{margin-top:1.5rem;padding-top:1.25rem;border-top:1px solid #e2e8f0;text-align:right}
-    .stream-open a{font-size:.9rem;font-weight:700;color:#16A34A;text-decoration:none}
-    .stream-open a:hover{text-decoration:underline}
-    @media (max-width: 640px){
-      .g12-hero{padding:2.25rem 1rem 2.5rem}
-      .g12-hero h1{font-size:1.6rem}
-      .wrap{padding:2rem 1rem}
-      .stream-card{padding:1.25rem}
-    }
+    body { background: #F8FAFC; font-family: var(--font-sans, system-ui, sans-serif); }
+    .page-hero { background: linear-gradient(135deg, #064E3B 0%, #14532D 100%); padding: 3rem 2rem; color: #fff; }
+    .page-hero-inner { max-width: 900px; margin: 0 auto; }
+    .page-hero h1 { font-size: 2rem; font-weight: 900; color: #fff; margin-bottom: .5rem; }
+    .page-hero p { color: rgba(255,255,255,.8); font-size: 1rem; line-height: 1.6; }
+    .wrap { max-width: 900px; margin: 0 auto; padding: 2rem; }
+    .breadcrumb { font-size: .8rem; color: #64748b; margin-bottom: 1.5rem; }
+    .breadcrumb a { color: #166534; text-decoration: none; }
+    .track-card { background: #fff; border: 1.5px solid #e2e8f0; border-radius: 16px; padding: 1.5rem; margin-bottom: 1.5rem; }
+    .track-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+    .track-icon { width: 60px; height: 60px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; color: #fff; flex-shrink: 0; }
+    .track-icon.science { background: linear-gradient(135deg, #166534, #22C55E); }
+    .track-icon.social { background: linear-gradient(135deg, #1E3A8A, #3B82F6); }
+    .track-title { font-size: 1.3rem; font-weight: 800; color: #0f172a; margin-bottom: .2rem; }
+    .track-badge { display: inline-block; background: #DCFCE7; color: #166534; font-size: .7rem; font-weight: 700; padding: 2px 10px; border-radius: 999px; margin-left: .5rem; }
+    .track-desc { font-size: .9rem; color: #64748b; }
+    .subject-list { display: flex; flex-direction: column; gap: .5rem; }
+    .subject-pill { display: flex; align-items: center; justify-content: space-between; padding: .75rem 1rem; border-radius: 10px; background: #F8FAFC; border: 1px solid #e2e8f0; text-decoration: none; color: inherit; transition: all .2s; }
+    .subject-pill.live:hover { border-color: #22C55E; background: #F0FDF4; }
+    .subject-pill.soon { opacity: .7; cursor: not-allowed; }
+    .subject-icon { font-size: 1.2rem; margin-right: .75rem; }
+    .subject-name { font-weight: 600; color: #0f172a; flex: 1; }
+    .subject-status { font-size: .75rem; font-weight: 700; padding: 3px 10px; border-radius: 999px; }
+    .subject-status.complete { background: #DCFCE7; color: #166534; }
+    .subject-status.soon { background: #F1F5F9; color: #64748b; }
   </style>
 </head>
 <body>
-
 <nav class="fsh-nav">
-  <a href="../../index.html" class="fsh-logo">
-    <div class="fsh-logo-icon">
-      <svg viewBox="0 0 24 24" stroke="#fff" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M12 2L2 7l10 5 10-5-10-5z"/>
-        <path d="M2 17l10 5 10-5"/>
-        <path d="M2 12l10 5 10-5"/>
-      </svg>
-    </div>
-    <div class="fsh-logo-text">
-      <span class="fsh-logo-name">Freelance Skills Hub</span>
-      <span class="fsh-logo-tag">Grade 12 · Entrance Exam</span>
-    </div>
+  <a href="../../../../index.html" class="fsh-logo">
+    <div class="fsh-logo-icon"><svg viewBox="0 0 24 24" stroke="#fff" fill="none" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+    <div class="fsh-logo-text"><span class="fsh-logo-name">Freelance Skills Hub</span><span class="fsh-logo-tag">Grade 12 - Entrance Exam</span></div>
   </a>
-  <div class="fsh-nav-actions">
-    <a href="../index.html" class="btn btn-ghost btn-sm">← Entrance Exam</a>
-    <a href="../../dashboard.html" class="btn btn-primary btn-sm">Dashboard</a>
-  </div>
+  <div class="fsh-nav-actions"><a href="../../index.html" class="btn btn-ghost btn-sm">Entrance Exam</a></div>
 </nav>
 
-<div class="g12-hero">
-  <div class="g12-hero-inner">
+<div class="page-hero">
+  <div class="page-hero-inner">
     <h1>Grade 12 — Entrance Exam</h1>
     <p>Complete EUEE preparation across all streams. Choose your track — Natural Science or Social Science — and dive into your subject.</p>
   </div>
@@ -82,67 +51,43 @@
 
 <div class="wrap">
   <div class="breadcrumb">
-    <a href="../../index.html">Home</a> ›
-    <a href="../index.html">Entrance Exam</a> ›
-    <span>Grade 12</span>
+    <a href="../../../../index.html">Home</a> › <a href="../../index.html">Entrance Exam</a> › Grade 12
   </div>
 
-  <!-- ============ NATURAL SCIENCE ============ -->
-  <div class="stream-card">
-    <div class="stream-header">
-      <div class="stream-icon">🧪</div>
-      <div class="stream-info">
-        <div class="stream-title">Natural Science <span class="stream-badge complete">✓ 4 Complete</span></div>
-        <div class="stream-desc">Physics, Chemistry, Biology, and Mathematics — the science-track EUEE curriculum.</div>
+  <!-- NATURAL SCIENCE TRACK -->
+  <div class="track-card">
+    <div class="track-header">
+      <div class="track-icon science">🧪</div>
+      <div>
+        <div class="track-title">Natural Science <span class="track-badge">✓ 4 Complete</span></div>
+        <div class="track-desc">Physics, Chemistry, Biology, and Mathematics — the science-track EUEE curriculum.</div>
       </div>
     </div>
-    <div class="subject-grid">
-      <a href="natural-science/physics/index.html" class="subject-pill live done">
-        <span class="subject-icon-small">⚛️</span>
-        <span class="subject-name">Physics</span>
-        <span class="subject-status">✓ Complete</span>
-      </a>
-      <a href="natural-science/chemistry/index.html" class="subject-pill live done">
-        <span class="subject-icon-small">🧪</span>
-        <span class="subject-name">Chemistry</span>
-        <span class="subject-status">✓ Complete</span>
-      </a>
-      <a href="natural-science/mathematics/index.html" class="subject-pill live done">
-        <span class="subject-icon-small">📐</span>
-        <span class="subject-name">Mathematics</span>
-        <span class="subject-status">✓ Complete</span>
-      </a>
-      <a href="natural-science/biology/index.html" class="subject-pill live done">
-        <span class="subject-icon-small">🧬</span>
-        <span class="subject-name">Biology</span>
-        <span class="subject-status">✓ Complete</span>
-      </a>
-      
-      
-      <div class="subject-pill soon">
-        <span class="subject-icon-small">📘</span>
-        <span class="subject-name">English</span>
-        <span class="subject-status">⏳ Soon</span>
+    <div class="subject-list">
+      <a href="natural-science/physics/index.html" class="subject-pill live"><span class="subject-icon">⚛️</span><span class="subject-name">Physics</span><span class="subject-status complete">✓ Complete</span></a>
+      <a href="natural-science/chemistry/index.html" class="subject-pill live"><span class="subject-icon">🧪</span><span class="subject-name">Chemistry</span><span class="subject-status complete">✓ Complete</span></a>
+      <a href="natural-science/mathematics/index.html" class="subject-pill live"><span class="subject-icon">📐</span><span class="subject-name">Mathematics</span><span class="subject-status complete">✓ Complete</span></a>
+      <a href="natural-science/biology/index.html" class="subject-pill live"><span class="subject-icon">🧬</span><span class="subject-name">Biology</span><span class="subject-status complete">✓ Complete</span></a>
+      <a href="aptitude/index.html" class="subject-pill live"><span class="subject-icon">🧠</span><span class="subject-name">Aptitude</span><span class="subject-status complete">✓ Complete</span></a>
+      <div class="subject-pill soon"><span class="subject-icon">📖</span><span class="subject-name">English</span><span class="subject-status soon">⏳ Soon</span></div>
+    </div>
+  </div>
+
+  <!-- SOCIAL SCIENCE TRACK -->
+  <div class="track-card">
+    <div class="track-header">
+      <div class="track-icon social">🌍</div>
+      <div>
+        <div class="track-title">Social Science <span class="track-badge">✓ Complete</span></div>
+        <div class="track-desc">Geography, History, Economics, and more — the social-science track EUEE curriculum.</div>
       </div>
     </div>
-    <div class="stream-open">
-      <a href="social-science/index.html">Open Social Science →</a>
+    <div class="subject-list">
+      <a href="social-science/geography/index.html" class="subject-pill live"><span class="subject-icon">🗺️</span><span class="subject-name">Geography</span><span class="subject-status complete">✓ Complete</span></a>
+      <a href="social-science/history/index.html" class="subject-pill live"><span class="subject-icon">📜</span><span class="subject-name">History</span><span class="subject-status complete">✓ Complete</span></a>
+      <a href="social-science/economics/index.html" class="subject-pill live"><span class="subject-icon">💹</span><span class="subject-name">Economics</span><span class="subject-status complete">✓ Complete</span></a>
     </div>
   </div>
 </div>
-
-<footer class="fsh-footer">
-  <div class="fsh-footer-inner">
-    <div class="fsh-footer-bottom">
-      <p>© 2025 Freelance Skills Hub · Grade 12 Entrance Exam</p>
-      <p>Natural Science &amp; Social Science · EUEE Prep</p>
-    </div>
-  </div>
-</footer>
-
-<script>
-  fetch('/api/auth/me',{credentials:'include'})
-    .then(r=>r.json()).then(d=>{if(!d.user)location.href='/login.html?reason=login_required';}).catch(()=>{});
-</script>
 </body>
 </html>
