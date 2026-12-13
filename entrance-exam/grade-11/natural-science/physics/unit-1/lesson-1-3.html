@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 1.3: Making of Physics Knowledge | Grade 11 Physics</title>
+  <link rel="stylesheet" href="../../../../../../css/brand.css">
+  <link rel="stylesheet" href="/css/lesson-responsive.css">
+  <style>
+    body{background:#F8FAFC}
+    .lesson-layout{display:grid;grid-template-columns:260px 1fr;min-height:calc(100vh - 64px);max-width:1200px;margin:0 auto;align-items:start}
+    .sidebar{background:#fff;border-right:1px solid var(--border);padding:1.5rem;position:sticky;top:64px;max-height:calc(100vh - 64px);overflow-y:auto}
+    .sidebar-title{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--text-muted);margin-bottom:1rem;padding-bottom:.75rem;border-bottom:1px solid var(--border)}
+    .sidebar-section{margin-bottom:1.25rem}
+    .sidebar-section-title{font-size:.72rem;font-weight:700;color:var(--brand-primary);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.5rem}
+    .sidebar-link{display:flex;align-items:center;gap:8px;padding:.4rem .5rem;border-radius:var(--radius);font-size:.82rem;color:var(--text-muted);text-decoration:none;cursor:pointer;transition:all var(--transition);border:none;background:none;width:100%;text-align:left;font-family:var(--font-sans)}
+    .sidebar-link:hover{background:var(--surface-2);color:var(--brand-primary)}
+    .sidebar-link.active{background:var(--brand-light);color:var(--brand-primary);font-weight:600}
+    .sidebar-dot{width:6px;height:6px;border-radius:50%;background:currentColor;flex-shrink:0}
+    .lesson-main{padding:2.5rem 3rem;min-width:0;overflow-x:hidden}
+    .breadcrumb{display:flex;align-items:center;gap:6px;font-size:.78rem;color:var(--text-muted);margin-bottom:2rem;flex-wrap:wrap}
+    .breadcrumb a{color:var(--brand-primary);text-decoration:none}
+    .lesson-header{background:linear-gradient(135deg,#14532D,#166534);border-radius:var(--radius-xl);padding:2rem 2.5rem;margin-bottom:2.5rem;color:#fff}
+    .lesson-unit-tag{display:inline-block;background:rgba(255,255,255,.15);font-size:.72rem;font-weight:700;padding:3px 12px;border-radius:999px;margin-bottom:.875rem;letter-spacing:.05em}
+    .lesson-header h1{font-size:1.75rem;font-weight:900;margin-bottom:.5rem}
+    .lesson-header p{color:rgba(255,255,255,.75);font-size:.9rem;line-height:1.7}
+    .lesson-meta{display:flex;gap:1.5rem;margin-top:1.25rem;flex-wrap:wrap}
+    .lesson-meta-item{font-size:.78rem;color:rgba(255,255,255,.65);display:flex;align-items:center;gap:5px}
+    .lesson-meta-item strong{color:#fff}
+    .section-block{margin-bottom:3rem;scroll-margin-top:80px}
+    .section-header{display:flex;align-items:center;gap:10px;margin-bottom:1.25rem;padding-bottom:.875rem;border-bottom:2px solid var(--brand-light)}
+    .section-icon{width:36px;height:36px;border-radius:var(--radius);background:var(--brand-primary);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+    .section-title-text{font-size:1.2rem;font-weight:800;color:var(--heading)}
+    .section-subtitle{font-size:.78rem;color:var(--text-muted);margin-top:2px}
+    .content-box{background:#fff;border:1px solid var(--border);border-radius:var(--radius-xl);padding:1.75rem;margin-bottom:1.25rem}
+    .definition-box{background:#F0FDF4;border:1.5px solid #86EFAC;border-left:5px solid var(--brand-primary);border-radius:var(--radius-xl);padding:1.25rem 1.5rem;margin-bottom:1.25rem}
+    .definition-box .def-label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--brand-primary);margin-bottom:.4rem}
+    .definition-box p{font-size:.9rem;color:var(--heading);line-height:1.7;margin:0}
+    .note-box{background:#FFFBEB;border:1px solid #FDE68A;border-left:5px solid #F59E0B;border-radius:var(--radius-lg);padding:1rem 1.25rem;margin-bottom:1.25rem}
+    .note-box .note-label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#92400E;margin-bottom:.4rem}
+    .note-box p{font-size:.875rem;color:#78350F;line-height:1.7;margin:0}
+    .key-points{list-style:none;padding:0;margin:.5rem 0}
+    .key-points li{display:flex;align-items:flex-start;gap:.6rem;padding:.4rem 0;font-size:.875rem;color:var(--text);line-height:1.7;border-bottom:1px dashed var(--border)}
+    .key-points li:last-child{border-bottom:none}
+    .key-points li::before{content:'▸';color:var(--brand-primary);font-weight:900;flex-shrink:0;margin-top:1px}
+    .summary-card{background:linear-gradient(135deg,#F0FDF4,#DCFCE7);border:1.5px solid #86EFAC;border-radius:var(--radius-xl);padding:1.75rem}
+    .summary-title{font-size:1rem;font-weight:800;color:var(--brand-primary);margin-bottom:1rem}
+    .summary-list{list-style:none}
+    .summary-list li{display:flex;align-items:flex-start;gap:10px;font-size:.875rem;color:var(--heading);padding:.5rem 0;border-bottom:1px solid rgba(34,197,94,.2);line-height:1.6}
+    .summary-list li:last-child{border-bottom:none}
+    .summary-list li::before{content:'✓';color:var(--brand-accent);font-weight:700;flex-shrink:0;margin-top:1px}
+    .lesson-nav{display:flex;justify-content:space-between;align-items:center;padding-top:2rem;margin-top:2rem;border-top:1px solid var(--border);flex-wrap:wrap;gap:1rem}
+    @media(max-width:768px){.lesson-layout{grid-template-columns:1fr}.sidebar{display:none}.lesson-main{padding:1.5rem 1rem}}
+  </style>
+</head>
+<body>
+
+<nav class="fsh-nav">
+  <a href="../../../../../../index.html" class="fsh-logo">
+    <div class="fsh-logo-icon"><svg viewBox="0 0 24 24" stroke="#fff" fill="none" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+    <div class="fsh-logo-text"><span class="fsh-logo-name">Freelance Skills Hub</span><span class="fsh-logo-tag">Grade 11 - Physics</span></div>
+  </a>
+  <div class="fsh-nav-actions">
+    <a href="../index.html" class="btn btn-ghost btn-sm">← Unit 1</a>
+    <a href="../../../../../../dashboard.html" class="btn btn-primary btn-sm">Dashboard</a>
+  </div>
+</nav>
+
+<div class="lesson-layout">
+  <aside class="sidebar">
+    <div class="sidebar-title">Unit 1 · Lesson 3</div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">In this lesson</div>
+      <button class="sidebar-link active" onclick="scrollToId('intro')"><div class="sidebar-dot"></div> Introduction</button>
+      <button class="sidebar-link" onclick="scrollToId('posteriori')"><div class="sidebar-dot"></div> Experiential Knowledge</button>
+      <button class="sidebar-link" onclick="scrollToId('priori')"><div class="sidebar-dot"></div> Non-Experiential Knowledge</button>
+      <button class="sidebar-link" onclick="scrollToId('method')"><div class="sidebar-dot"></div> Scientific Method</button>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Unit 1 Lessons</div>
+      <a href="lesson-1-1.html" class="sidebar-link"><div class="sidebar-dot"></div> L1: Importance of Physics</a>
+      <a href="lesson-1-2.html" class="sidebar-link"><div class="sidebar-dot"></div> L2: Physics Communities</a>
+      <a href="lesson-1-3.html" class="sidebar-link active"><div class="sidebar-dot"></div> L3: Making of Knowledge</a>
+      <a href="lesson-1-4.html" class="sidebar-link"><div class="sidebar-dot"></div> L4: Careers in Physics</a>
+      <a href="lesson-1-5.html" class="sidebar-link"><div class="sidebar-dot"></div> L5: Current Status</a>
+    </div>
+  </aside>
+
+  <main class="lesson-main">
+    <div class="breadcrumb">
+      <a href="../../../../../../index.html">Home</a> ›
+      <a href="../../../../index.html">Grade 11</a> ›
+      <a href="../../../index.html">Natural Science</a> ›
+      <a href="../../index.html">Physics</a> ›
+      <a href="../index.html">Unit 1</a> ›
+      Lesson 1.3
+    </div>
+
+    <div class="lesson-header">
+      <div class="lesson-unit-tag">Unit 1 · Physics and Human Society · MoE Textbook §1.3</div>
+      <h1>🧠 Making of Physics Knowledge</h1>
+      <p>How do we acquire knowledge? This lesson explores the two main sources of knowledge — experiential (a posteriori) and non-experiential (a priori) — and the scientific method.</p>
+      <div class="lesson-meta">
+        <div class="lesson-meta-item">📖 <strong>Reading:</strong> ~20 min</div>
+      </div>
+    </div>
+
+    <div class="section-block" id="intro">
+      <div class="section-header"><div class="section-icon">🎯</div>
+        <div><div class="section-title-text">Introduction</div><div class="section-subtitle">Two types of knowledge</div></div>
+      </div>
+      <div class="content-box">
+        <p style="font-size:.95rem;line-height:1.8;color:var(--text);margin-bottom:1rem">
+          One way of understanding the concept of knowledge is to look at the different ways in which we acquire knowledge. There are two types of knowledge from two entirely different sources:
+        </p>
+        <ul class="key-points">
+          <li><strong>Experiential (a posteriori) knowledge:</strong> Knowledge through experience — seeing, hearing, feeling something</li>
+          <li><strong>Non-experiential (a priori) knowledge:</strong> Knowledge that does not come from experience, but from reason itself — logical and mathematical truths</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-block" id="posteriori">
+      <div class="section-header"><div class="section-icon">🔍</div>
+        <div><div class="section-title-text">Experiential (A Posteriori) Knowledge</div><div class="section-subtitle">Knowledge through experience</div></div>
+      </div>
+      <div class="content-box">
+        <div class="definition-box">
+          <div class="def-label">📌 Experiential Knowledge</div>
+          <p>Knowledge that comes from experience. There are four main ways of acquiring knowledge through experience:</p>
+        </div>
+        <ul class="key-points">
+          <li><strong>Sensory perception:</strong> The dominant source of experiential knowledge — gathering knowledge by seeing, touching, hearing, etc.</li>
+          <li><strong>Introspection:</strong> A sixth sense that looks into the most intimate parts of our minds, allowing us to inspect how we are feeling and how our thoughts are operating.</li>
+          <li><strong>Memory:</strong> A recording device that captures events that one can experience more or less in the order that they occur.</li>
+          <li><strong>Testimony:</strong> Testimonies from written sources are usually more reliable than oral sources, but much depends on the integrity of the author, publisher, and methods of fact-gathering.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-block" id="priori">
+      <div class="section-header"><div class="section-icon">🧮</div>
+        <div><div class="section-title-text">Non-Experiential (A Priori) Knowledge</div><div class="section-subtitle">Knowledge from reason</div></div>
+      </div>
+      <div class="content-box">
+        <div class="definition-box">
+          <div class="def-label">📌 Non-Experiential Knowledge</div>
+          <p>Knowledge that does not come from experience, but is intuitively supplied from reason itself — such as logical and mathematical truths. We gain access to this knowledge through rational insight.</p>
+        </div>
+        <div class="note-box">
+          <div class="note-label">📝 Example</div>
+          <p>
+            Take, for example, <strong>2 + 2 = 4</strong>. Indeed, I might learn from experience that two apples plus two more apples will give me four apples. But the truth of 2+2=4 itself is known through reason, not experience.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-block" id="method">
+      <div class="section-header"><div class="section-icon">🔬</div>
+        <div><div class="section-title-text">The Scientific Method</div><div class="section-subtitle">Acquiring knowledge through experiment</div></div>
+      </div>
+      <div class="content-box">
+        <div class="definition-box">
+          <div class="def-label">📌 Scientific Method</div>
+          <p>An ordered series of steps to acquire knowledge based on experimental evidence.</p>
+        </div>
+        <h3 style="font-size:1rem;font-weight:700;color:var(--heading);margin:1.5rem 0 .75rem">Steps of the Scientific Method</h3>
+        <ul class="key-points">
+          <li><strong>Observation:</strong> Noticing something in the natural world</li>
+          <li><strong>Question:</strong> Asking why or how something happens</li>
+          <li><strong>Research:</strong> Gathering existing information about the topic</li>
+          <li><strong>Hypothesis:</strong> Proposing a testable explanation</li>
+          <li><strong>Experiment:</strong> Testing the hypothesis</li>
+          <li><strong>Analysis:</strong> Examining the data collected</li>
+          <li><strong>Conclusion:</strong> Determining whether the hypothesis was supported</li>
+        </ul>
+        <div class="note-box">
+          <div class="note-label">📝 Example</div>
+          <p>
+            The boiling point of water is different at different altitudes. By observing, questioning, researching, hypothesizing, experimenting, and analyzing, we can conclude that as height increases, the boiling temperature of water decreases.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-block" id="summary">
+      <div class="section-header"><div class="section-icon">✅</div>
+        <div><div class="section-title-text">Summary</div><div class="section-subtitle">Key takeaways</div></div>
+      </div>
+      <div class="summary-card">
+        <div class="summary-title">What you should remember</div>
+        <ul class="summary-list">
+          <li><strong>Experiential (a posteriori) knowledge</strong> comes from experience — sensory perception, introspection, memory, and testimony</li>
+          <li><strong>Non-experiential (a priori) knowledge</strong> comes from reason — mathematics and logic</li>
+          <li>The <strong>scientific method</strong> is an ordered series of steps to acquire knowledge based on experimental evidence</li>
+          <li>Steps include: Observation, Question, Research, Hypothesis, Experiment, Analysis, Conclusion</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="lesson-nav">
+      <a href="lesson-1-2.html" class="btn btn-outline">← Lesson 1.2</a>
+      <a href="lesson-1-4.html" class="btn btn-primary">Next: Lesson 1.4 →</a>
+    </div>
+  </main>
+</div>
+</body>
+</html>
