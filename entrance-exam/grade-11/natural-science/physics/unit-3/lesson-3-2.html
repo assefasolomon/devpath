@@ -4,98 +4,98 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Lesson 3.2: Equations of Motion | Grade 11 Physics</title>
-  <link rel="stylesheet" href="../../../../../css/brand.css">
+  <link rel="stylesheet" href="../../../../../../css/brand.css">
   <link rel="stylesheet" href="/css/lesson-responsive.css">
   <style>
-    body{background:#F8FAFC}
-    .lesson-layout{display:grid;grid-template-columns:260px 1fr;min-height:calc(100vh - 64px);max-width:1200px;margin:0 auto;align-items:start}
-    .sidebar{background:#fff;border-right:1px solid var(--border);padding:1.5rem;position:sticky;top:64px;max-height:calc(100vh - 64px);overflow-y:auto}
-    .sidebar-title{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--text-muted);margin-bottom:1rem;padding-bottom:.75rem;border-bottom:1px solid var(--border)}
-    .sidebar-section{margin-bottom:1.25rem}
-    .sidebar-section-title{font-size:.72rem;font-weight:700;color:var(--brand-primary);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.5rem}
-    .sidebar-link{display:flex;align-items:center;gap:8px;padding:.4rem .5rem;border-radius:var(--radius);font-size:.82rem;color:var(--text-muted);text-decoration:none;cursor:pointer;transition:all var(--transition);border:none;background:none;width:100%;text-align:left;font-family:var(--font-sans)}
-    .sidebar-link:hover{background:var(--surface-2);color:var(--brand-primary)}
-    .sidebar-link.active{background:var(--brand-light);color:var(--brand-primary);font-weight:600}
-    .sidebar-dot{width:6px;height:6px;border-radius:50%;background:currentColor;flex-shrink:0}
-    .lesson-main{padding:2.5rem 3rem;min-width:0;overflow-x:hidden}
-    .breadcrumb{display:flex;align-items:center;gap:6px;font-size:.78rem;color:var(--text-muted);margin-bottom:2rem;flex-wrap:wrap}
-    .breadcrumb a{color:var(--brand-primary);text-decoration:none}
-    .lesson-header{background:linear-gradient(135deg,#14532D,#166534);border-radius:var(--radius-xl);padding:2rem 2.5rem;margin-bottom:2.5rem;color:#fff}
-    .lesson-unit-tag{display:inline-block;background:rgba(255,255,255,.15);font-size:.72rem;font-weight:700;padding:3px 12px;border-radius:999px;margin-bottom:.875rem;letter-spacing:.05em}
-    .lesson-header h1{font-size:1.75rem;font-weight:900;margin-bottom:.5rem}
-    .lesson-header p{color:rgba(255,255,255,.75);font-size:.9rem;line-height:1.7}
-    .lesson-meta{display:flex;gap:1.5rem;margin-top:1.25rem;flex-wrap:wrap}
-    .lesson-meta-item{font-size:.78rem;color:rgba(255,255,255,.65);display:flex;align-items:center;gap:5px}
-    .lesson-meta-item strong{color:#fff}
-    .section-block{margin-bottom:3rem;scroll-margin-top:80px}
-    .section-header{display:flex;align-items:center;gap:10px;margin-bottom:1.25rem;padding-bottom:.875rem;border-bottom:2px solid var(--brand-light)}
-    .section-icon{width:36px;height:36px;border-radius:var(--radius);background:var(--brand-primary);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;color:#fff}
-    .section-title-text{font-size:1.2rem;font-weight:800;color:var(--heading)}
-    .section-subtitle{font-size:.78rem;color:var(--text-muted);margin-top:2px}
-    .content-box{background:#fff;border:1px solid var(--border);border-radius:var(--radius-xl);padding:1.75rem;margin-bottom:1.25rem}
-    .definition-box{background:#F0FDF4;border:1.5px solid #86EFAC;border-left:5px solid var(--brand-primary);border-radius:var(--radius-xl);padding:1.25rem 1.5rem;margin-bottom:1.25rem}
-    .definition-box .def-label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--brand-primary);margin-bottom:.4rem}
-    .definition-box p{font-size:.9rem;color:var(--heading);line-height:1.7;margin:0}
-    .note-box{background:#FFFBEB;border:1px solid #FDD68A;border-left:5px solid #F59E0B;border-radius:var(--radius-lg);padding:1rem 1.25rem;margin-bottom:1.25rem}
-    .note-box .note-label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#92400E;margin-bottom:.4rem}
-    .note-box p{font-size:.875rem;color:#78350F;line-height:1.7;margin:0}
-    .key-points{list-style:none;padding:0;margin:.5rem 0}
-    .key-points li{display:flex;align-items:flex-start;gap:.6rem;padding:.4rem 0;font-size:.875rem;color:var(--text);line-height:1.7;border-bottom:1px dashed var(--border)}
-    .key-points li:last-child{border-bottom:none}
-    .key-points li::before{content:'◸';color:var(--brand-primary);font-weight:900;flex-shrink:0;margin-top:1px}
-    .formula-card{background:linear-gradient(135deg,#0F172A,#14532D);border-radius:var(--radius-xl);padding:1.75rem;margin-bottom:1.25rem;color:#fff}
-    .formula-card-title{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#86EFAC;margin-bottom:1.25rem}
-    .formula-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem}
-    .formula-item{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius-lg);padding:1rem}
-    .formula-name{font-size:.72rem;color:rgba(255,255,255,.55);margin-bottom:.4rem;text-transform:uppercase;letter-spacing:.06em}
-    .formula-math{font-size:.95rem;font-weight:700;color:#22C55E;font-family:'Georgia',serif;line-height:1.5}
-    .formula-note{font-size:.72rem;color:rgba(255,255,255,.5);margin-top:.4rem;line-height:1.5}
-    .quiz-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius-xl);padding:1.75rem;margin-bottom:1rem}
-    .quiz-num{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--brand-primary);margin-bottom:.5rem}
-    .quiz-question{font-size:.95rem;font-weight:700;color:var(--heading);margin-bottom:1.25rem;line-height:1.6}
-    .quiz-options{display:flex;flex-direction:column;gap:.5rem}
-    .quiz-option{display:flex;align-items:center;gap:.75rem;padding:.75rem 1rem;border:1.5px solid var(--border);border-radius:var(--radius);cursor:pointer;transition:all var(--transition);font-size:.875rem;color:var(--text)}
-    .quiz-option:hover{border-color:var(--brand-accent);background:#F0FDF4}
-    .quiz-option.correct{border-color:#16A34A;background:#F0FDF4;color:#166534}
-    .quiz-option.wrong{border-color:#DC2626;background:#FEF2F2;color:#991B1B}
-    .quiz-option.disabled{cursor:not-allowed;pointer-events:none}
-    .option-letter{width:28px;height:28px;border-radius:50%;background:var(--surface-2);color:var(--text-muted);display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:700;flex-shrink:0}
-    .quiz-option.correct .option-letter{background:#16A34A;color:#fff}
-    .quiz-option.wrong .option-letter{background:#DC2626;color:#fff}
-    .quiz-feedback{margin-top:.875rem;padding:.75rem 1rem;border-radius:var(--radius);font-size:.82rem;line-height:1.6;display:none}
-    .quiz-feedback.show{display:block}
-    .quiz-feedback.correct{background:#F0FDF4;border:1px solid #BBF7D0;color:#166534}
-    .quiz-feedback.wrong{background:#FEF2F2;border:1px solid #FECACA;color:#991B1B}
-    .quiz-score-bar{background:#fff;border:1.5px solid var(--brand-accent);border-radius:var(--radius-xl);padding:1.5rem;text-align:center;margin-top:1.5rem;display:none}
-    .quiz-score-bar.show{display:block}
-    .score-num{font-size:2.5rem;font-weight:900;color:var(--brand-primary)}
-    .score-label{font-size:.875rem;color:var(--text-muted);margin-top:.25rem}
-    .resource-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius-xl);padding:1.25rem 1.5rem;display:flex;align-items:center;gap:1rem;text-decoration:none;color:inherit;transition:all var(--transition);margin-bottom:.875rem}
-    .resource-card:hover{border-color:#FF0000;box-shadow:0 4px 12px rgba(255,0,0,.08);transform:translateX(4px)}
-    .resource-yt-icon{width:44px;height:44px;border-radius:var(--radius);background:#FF0000;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#fff;font-size:1.2rem}
-    .resource-title{font-size:.9rem;font-weight:700;color:var(--heading)}
-    .resource-channel{font-size:.75rem;color:var(--text-muted);margin-top:2px}
-    .resource-arrow{margin-left:auto;color:var(--text-muted);font-size:1.1rem;flex-shrink:0}
-    .summary-card{background:linear-gradient(135deg,#F0FDF4,#DCFCE7);border:1.5px solid #86EFAC;border-radius:var(--radius-xl);padding:1.75rem}
-    .summary-title{font-size:1rem;font-weight:800;color:var(--brand-primary);margin-bottom:1rem}
-    .summary-list{list-style:none}
-    .summary-list li{display:flex;align-items:flex-start;gap:10px;font-size:.875rem;color:var(--heading);padding:.5rem 0;border-bottom:1px solid rgba(34,197,94,.2);line-height:1.6}
-    .summary-list li:last-child{border-bottom:none}
-    .summary-list li::before{content:'✓;';color:var(--brand-accent);font-weight:700;flex-shrink:0;margin-top:1px}
-    .lesson-nav{display:flex;justify-content:space-between;align-items:center;padding-top:2rem;margin-top:2rem;border-top:1px solid var(--border);flex-wrap:wrap;gap:1rem}
-    @media(max-width:768px){.lesson-layout{grid-template-columns:1f}.sidebar{display:none}.lesson-main{padding:1.5rem 1rem}}
+    body { background: #F8FAFC; font-family: var(--font-sans, system-ui, sans-serif); margin: 0; }
+    .lesson-layout { display: grid; grid-template-columns: 260px 1fr; min-height: calc(100vh - 64px); max-width: 1200px; margin: 0 auto; align-items: start; }
+    .sidebar { background: #fff; border-right: 1px solid var(--border); padding: 1.5rem; position: sticky; top: 64px; max-height: calc(100vh - 64px); overflow-y: auto; }
+    .sidebar-title { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--text-muted); margin-bottom: 1rem; padding-bottom: .75rem; border-bottom: 1px solid var(--border); }
+    .sidebar-section { margin-bottom: 1.25rem; }
+    .sidebar-section-title { font-size: .72rem; font-weight: 700; color: var(--brand-primary); text-transform: uppercase; letter-spacing: .06em; margin-bottom: .5rem; }
+    .sidebar-link { display: flex; align-items: center; gap: 8px; padding: .4rem .5rem; border-radius: var(--radius); font-size: .82rem; color: var(--text-muted); text-decoration: none; cursor: pointer; transition: all var(--transition); border: none; background: none; width: 100%; text-align: left; font-family: var(--font-sans); }
+    .sidebar-link:hover { background: var(--surface-2); color: var(--brand-primary); }
+    .sidebar-link.active { background: var(--brand-light); color: var(--brand-primary); font-weight: 600; }
+    .sidebar-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
+    .lesson-main { padding: 2.5rem 3rem; min-width: 0; overflow-x: hidden; }
+    .breadcrumb { display: flex; align-items: center; gap: 6px; font-size: .78rem; color: var(--text-muted); margin-bottom: 2rem; flex-wrap: wrap; }
+    .breadcrumb a { color: var(--brand-primary); text-decoration: none; }
+    .lesson-header { background: linear-gradient(135deg, #14532D, #166534); border-radius: var(--radius-xl); padding: 2rem 2.5rem; margin-bottom: 2.5rem; color: #fff; }
+    .lesson-unit-tag { display: inline-block; background: rgba(255,255,255,.15); font-size: .72rem; font-weight: 700; padding: 3px 12px; border-radius: 999px; margin-bottom: .875rem; letter-spacing: .05em; }
+    .lesson-header h1 { font-size: 1.75rem; font-weight: 900; margin-bottom: .5rem; }
+    .lesson-header p { color: rgba(255,255,255,.75); font-size: .9rem; line-height: 1.7; }
+    .lesson-meta { display: flex; gap: 1.5rem; margin-top: 1.25rem; flex-wrap: wrap; }
+    .lesson-meta-item { font-size: .78rem; color: rgba(255,255,255,.65); display: flex; align-items: center; gap: 5px; }
+    .lesson-meta-item strong { color: #fff; }
+    .section-block { margin-bottom: 3rem; scroll-margin-top: 80px; }
+    .section-header { display: flex; align-items: center; gap: 10px; margin-bottom: 1.25rem; padding-bottom: .875rem; border-bottom: 2px solid var(--brand-light); }
+    .section-icon { width: 36px; height: 36px; border-radius: var(--radius); background: var(--brand-primary); display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; color: #fff; }
+    .section-title-text { font-size: 1.2rem; font-weight: 800; color: var(--heading); }
+    .section-subtitle { font-size: .78rem; color: var(--text-muted); margin-top: 2px; }
+    .content-box { background: #fff; border: 1px solid var(--border); border-radius: var(--radius-xl); padding: 1.75rem; margin-bottom: 1.25rem; }
+    .definition-box { background: #F0FDF4; border: 1.5px solid #86EFAC; border-left: 5px solid var(--brand-primary); border-radius: var(--radius-xl); padding: 1.25rem 1.5rem; margin-bottom: 1.25rem; }
+    .definition-box .def-label { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--brand-primary); margin-bottom: .4rem; }
+    .definition-box p { font-size: .9rem; color: var(--heading); line-height: 1.7; margin: 0; }
+    .note-box { background: #FFFBEB; border: 1px solid #FDE68A; border-left: 5px solid #F59E0B; border-radius: var(--radius-lg); padding: 1rem 1.25rem; margin-bottom: 1.25rem; }
+    .note-box .note-label { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: #92400E; margin-bottom: .4rem; }
+    .note-box p { font-size: .875rem; color: #78350F; line-height: 1.7; margin: 0; }
+    .key-points { list-style: none; padding: 0; margin: .5rem 0; }
+    .key-points li { display: flex; align-items: flex-start; gap: .6rem; padding: .4rem 0; font-size: .875rem; color: var(--text); line-height: 1.7; border-bottom: 1px dashed var(--border); }
+    .key-points li:last-child { border-bottom: none; }
+    .key-points li::before { content: '▸'; color: var(--brand-primary); font-weight: 900; flex-shrink: 0; margin-top: 1px; }
+    .formula-card { background: linear-gradient(135deg, #0F172A, #14532D); border-radius: var(--radius-xl); padding: 1.75rem; margin-bottom: 1.25rem; color: #fff; }
+    .formula-card-title { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: #86EFAC; margin-bottom: 1.25rem; }
+    .formula-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+    .formula-item { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12); border-radius: var(--radius-lg); padding: 1rem; }
+    .formula-name { font-size: .72rem; color: rgba(255,255,255,.55); margin-bottom: .4rem; text-transform: uppercase; letter-spacing: .06em; }
+    .formula-math { font-size: .95rem; font-weight: 700; color: #22C55E; font-family: 'Georgia', serif; line-height: 1.5; }
+    .formula-note { font-size: .72rem; color: rgba(255,255,255,.5); margin-top: .4rem; line-height: 1.5; }
+    .quiz-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius-xl); padding: 1.75rem; margin-bottom: 1rem; }
+    .quiz-num { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--brand-primary); margin-bottom: .5rem; }
+    .quiz-question { font-size: .95rem; font-weight: 700; color: var(--heading); margin-bottom: 1.25rem; line-height: 1.6; }
+    .quiz-options { display: flex; flex-direction: column; gap: .5rem; }
+    .quiz-option { display: flex; align-items: center; gap: .75rem; padding: .75rem 1rem; border: 1.5px solid var(--border); border-radius: var(--radius); cursor: pointer; transition: all var(--transition); font-size: .875rem; color: var(--text); }
+    .quiz-option:hover { border-color: var(--brand-accent); background: #F0FDF4; }
+    .quiz-option.correct { border-color: #16A34A; background: #F0FDF4; color: #166534; }
+    .quiz-option.wrong { border-color: #DC2626; background: #FEF2F2; color: #991B1B; }
+    .quiz-option.disabled { cursor: not-allowed; pointer-events: none; }
+    .option-letter { width: 28px; height: 28px; border-radius: 50%; background: var(--surface-2); color: var(--text-muted); display: flex; align-items: center; justify-content: center; font-size: .78rem; font-weight: 700; flex-shrink: 0; }
+    .quiz-option.correct .option-letter { background: #16A34A; color: #fff; }
+    .quiz-option.wrong .option-letter { background: #DC2626; color: #fff; }
+    .quiz-feedback { margin-top: .875rem; padding: .75rem 1rem; border-radius: var(--radius); font-size: .82rem; line-height: 1.6; display: none; }
+    .quiz-feedback.show { display: block; }
+    .quiz-feedback.correct { background: #F0FDF4; border: 1px solid #BBF7D0; color: #166534; }
+    .quiz-feedback.wrong { background: #FEF2F2; border: 1px solid #FECACA; color: #991B1B; }
+    .quiz-score-bar { background: #fff; border: 1.5px solid var(--brand-accent); border-radius: var(--radius-xl); padding: 1.5rem; text-align: center; margin-top: 1.5rem; display: none; }
+    .quiz-score-bar.show { display: block; }
+    .score-num { font-size: 2.5rem; font-weight: 900; color: var(--brand-primary); }
+    .score-label { font-size: .875rem; color: var(--text-muted); margin-top: .25rem; }
+    .lesson-nav { display: flex; justify-content: space-between; align-items: center; padding-top: 2rem; margin-top: 2rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+    
+    /* RESPONSIVE FIXES */
+    @media (max-width: 768px) {
+      .lesson-layout { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+      .lesson-main { padding: 1.5rem 1rem; }
+      .lesson-header { padding: 1.5rem; }
+      .lesson-header h1 { font-size: 1.4rem; }
+      .section-title-text { font-size: 1.1rem; }
+      .content-box { padding: 1.25rem; }
+      .definition-box { padding: 1rem; }
+      .lesson-nav { flex-direction: column; align-items: stretch; text-align: center; }
+    }
   </style>
 </head>
 <body>
 
 <nav class="fsh-nav">
-  <a href="../../../../../index.html" class="fsh-logo">
+  <a href="../../../../../../index.html" class="fsh-logo">
     <div class="fsh-logo-icon"><svg viewBox="0 0 24 24" stroke="#fff" fill="none" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
     <div class="fsh-logo-text"><span class="fsh-logo-name">Freelance Skills Hub</span><span class="fsh-logo-tag">Grade 11 - Physics</span></div>
   </a>
   <div class="fsh-nav-actions">
     <a href="../index.html" class="btn btn-ghost btn-sm">← Unit 3</a>
-    <a href="../../../../../dashboard.html" class="btn btn-primary btn-sm">Dashboard</a>
+    <a href="../../../../../../dashboard.html" class="btn btn-primary btn-sm">Dashboard</a>
   </div>
 </nav>
 
@@ -121,21 +121,21 @@
 
   <main class="lesson-main">
     <div class="breadcrumb">
-      <a href="../../../../../index.html">Home</a> ›
-      <a href="../../../index.html">Grade 11</a> ›
-      <a href="../../index.html">Natural Science</a> ›
-      <a href="../index.html">Physics</a> ›
-      <a href="index.html">Unit 3</a> ›
+      <a href="../../../../../../index.html">Home</a> ›
+      <a href="../../../../index.html">Grade 11</a> ›
+      <a href="../../../index.html">Natural Science</a> ›
+      <a href="../../index.html">Physics</a> ›
+      <a href="../index.html">Unit 3</a> ›
       Lesson 3.2
     </div>
 
     <div class="lesson-header">
       <div class="lesson-unit-tag">Unit 3 · Motion in One and Two Dimensions · MoE Textbook §3.2</div>
-      <h1>Equations of Uniformly Accelerated Motion</h1>
+      <h1>Equations of Motion</h1>
       <p>There are five key equations that relate displacement, initial velocity, final velocity, acceleration, and time.</p>
       <div class="lesson-meta">
         <div class="lesson-meta-item">📖 <strong>Reading:</strong> ~20 min</div>
-        <div class="lesson-meta-item">💡 <strong>Quiz:</strong> 3 questions</div>
+        <div class="lesson-meta-item">🎯 <strong>Quiz:</strong> 3 questions</div>
       </div>
     </div>
 
@@ -170,7 +170,7 @@
             </div>
             <div class="formula-item">
               <div class="formula-name">3: Velocity-Displacement</div>
-              <div class="formula-math">v�2 = u̧2 + 2as</div>
+              <div class="formula-math">v² = u² + 2as</div>
               <div class="formula-note">Used when time is not involved</div>
             </div>
             <div class="formula-item">
@@ -180,7 +180,7 @@
             </div>
             <div class="formula-item">
               <div class="formula-name">5: Displacement by Average</div>
-              <div class="formula-math">s = vt - ½atĲ</div>
+              <div class="formula-math">s = vt - ½at²</div>
               <div class="formula-note">Used when initial velocity is not involved</div>
             </div>
           </div>
@@ -201,15 +201,15 @@
         <div class="quiz-question">Which equation does not involve time (t)?</div>
         <div class="quiz-options">
           <div class="quiz-option" onclick="quizAnswer(this, 'A', 1)"><div class="option-letter">A</div> v = u + at</div>
-          <div class="quiz-option" onclick="quizAnswer(this, 'B', 1)"><div class="option-letter">B</div> v&#178; = u&#178; + 2as</div>
-          <div class="quiz-option" onclick="quizAnswer(this, 'C', 1)"><div class="option-letter">C</div> s = ut + &quot;&radic;at&sup;2</sup;&quot;</div>
+          <div class="quiz-option" onclick="quizAnswer(this, 'B', 1)"><div class="option-letter">B</div> v² = u² + 2as</div>
+          <div class="quiz-option" onclick="quizAnswer(this, 'C', 1)"><div class="option-letter">C</div> s = ut + ½at²</div>
         </div>
         <div class="quiz-feedback" id="qfb1"></div>
       </div>
 
       <div class="quiz-card">
         <div class="quiz-num">Question 2</div>
-        <div class="quiz-question">If a car starts from rest and accelerates at 2 m/s&sup;2&sup; for 5 seconds, what is its final velocity?</div>
+        <div class="quiz-question">If a car starts from rest and accelerates at 2 m/s² for 5 seconds, what is its final velocity?</div>
         <div class="quiz-options">
           <div class="quiz-option" onclick="quizAnswer(this, 'A', 2)"><div class="option-letter">A</div> 5 m/s</div>
           <div class="quiz-option" onclick="quizAnswer(this, 'B', 2)"><div class="option-letter">B</div> 10 m/s</div>
@@ -220,10 +220,10 @@
 
       <div class="quiz-card">
         <div class="quiz-num">Question 3</div>
-        <div class="quiz-question">If an object is thrown straight up in the air, its acceleration at the highest point is ------</div>
+        <div class="quiz-question">If an object is thrown straight up in the air, its acceleration at the highest point is -----</div>
         <div class="quiz-options">
           <div class="quiz-option" onclick="quizAnswer(this, 'A', 3)"><div class="option-letter">A</div> Zero</div>
-          <div class="quiz-option" onclick="quizAnswer(this, 'B', 3)"><div class="option-letter">B</div> 9.8 m/s&sup;2&sup; downwards</div>
+          <div class="quiz-option" onclick="quizAnswer(this, 'B', 3)"><div class="option-letter">B</div> 9.8 m/s² downwards</div>
           <div class="quiz-option" onclick="quizAnswer(this, 'C', 3)"><div class="option-letter">C</div> 10 m/s</div>
         </div>
         <div class="quiz-feedback" id="qfb3"></div>
@@ -236,15 +236,14 @@
     </div>
 
     <div class="section-block" id="summary">
-      <div class="section-header"><div class="section-icon">✓</div>
+      <div class="section-header"><div class="section-icon">✅</div>
         <div><div class="section-title-text">Summary</div><div class="section-subtitle">Key takeaways</div></div>
       </div>
-      <div class="summary-card">
-        <div class="summary-title">What you should remember</div>
-        <ul class="summary-list">
+      <div class="content-box">
+        <ul class="key-points">
           <li><strong>v = u + at</strong> is used to find final velocity.</li>
-          <li><strong>s = ut + ýat&#178;</strong> is used to find displacement.</li>
-          <li><strong>v&#178; = u&#178; + 2as</strong> is used when time is not given.</li>
+          <li><strong>s = ut + ½at²</strong> is used to find displacement.</li>
+          <li><strong>v² = u² + 2as</strong> is used when time is not given.</li>
         </ul>
       </div>
     </div>
@@ -262,8 +261,8 @@
 
   const correct = {1:'B', 2:'B', 3:'B'};
   const feedback = {
-    1:{correct:'✓ Correct! v&#178; = u&#178; + 2as does not involve t.',wrong:'✗ Wrong. v&#178; = u&#178; + 2as has no t.'},
-    2:{correct:'✓ Correct! v = u + at = 0 + (2)(5) = 10 m/s.',wrong:'✗ Wrong. v = 0 2(5) = 10.'},
+    1:{correct:'✓ Correct! v² = u² + 2as does not involve t.',wrong:'✗ Wrong. v² = u² + 2as has no t.'},
+    2:{correct:'✓ Correct! v = u + at = 0 + (2)(5) = 10 m/s.',wrong:'✗ Wrong. v = 0 + 2(5) = 10.'},
     3:{correct:'✓ Correct! Gravity pulls downwards even at the peak.',wrong:'✗ Wrong. Gravity always acts downwards.'}
   };
 
