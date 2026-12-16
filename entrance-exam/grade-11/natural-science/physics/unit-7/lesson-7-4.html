@@ -77,7 +77,6 @@
     .resource-channel { font-size: .75rem; color: var(--text-muted); margin-top: 2px; }
     .resource-arrow { margin-left: auto; color: var(--text-muted); font-size: 1.1rem; flex-shrink: 0; }
     .lesson-nav { display: flex; justify-content: space-between; align-items: center; padding-top: 2rem; margin-top: 2rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
-    
     @media (max-width: 768px) {
       .lesson-layout { grid-template-columns: 1fr; }
       .sidebar { display: none; }
@@ -296,45 +295,24 @@
 <script>
   fetch('/api/auth/me',{credentials:'include'})
     .then(r=>r.json()).then(d=>{if(!d.user)location.href='/login.html?reason=login_required';}).catch(()=>{});
-
   const correct = {1:'B', 2:'B', 3:'B'};
   const feedback = {
     1:{correct:'✓ Correct! Fission is splitting the nucleus.',wrong:'✗ Wrong. Fission is splitting.'},
     2:{correct:'✓ Correct! The Sun is powered by nuclear fusion.',wrong:'✗ Wrong. Fusion powers the Sun.'},
     3:{correct:'✓ Correct! E = mc² expresses mass-energy equivalence.',wrong:'✗ Wrong. It is mass-energy equivalence.'}
   };
-
-  const answers = {};
-  let answered = 0;
-
+  const answers = {}; let answered = 0;
   function quizAnswer(el, choice, qNum){
-    if(answers[qNum]) return;
-    answers[qNum] = choice;
-    answered++;
+    if(answers[qNum]) return; answers[qNum] = choice; answered++;
     const opts = el.parentElement.querySelectorAll('.quiz-option');
-    const correct_letter = correct[qNum];
-    const letters = ['A','B','C','D'];
-    opts.forEach((o,i)=>{
-      o.classList.add('disabled');
-      if(letters[i] === correct_letter) o.classList.add('correct');
-      else if(letters[i] === choice && choice !== correct_letter) o.classList.add('wrong');
-    });
-    const fb = document.getElementById('qfb'+qNum);
-    const ok = choice === correct_letter;
+    const correct_letter = correct[qNum]; const letters = ['A','B','C','D'];
+    opts.forEach((o,i)=>{ o.classList.add('disabled'); if(letters[i] === correct_letter) o.classList.add('correct'); else if(letters[i] === choice && choice !== correct_letter) o.classList.add('wrong'); });
+    const fb = document.getElementById('qfb'+qNum); const ok = choice === correct_letter;
     fb.textContent = ok ? feedback[qNum].correct : feedback[qNum].wrong;
     fb.className = 'quiz-feedback show ' + (ok ? 'correct' : 'wrong');
-    if(answered === 3){
-      const score = Object.keys(answers).filter(q => answers[q] === correct[q]).length;
-      const bar = document.getElementById('quiz-score');
-      bar.classList.add('show');
-      document.getElementById('score-num').textContent = score + ' / 3';
-      document.getElementById('score-label').textContent = score === 3 ? '🎉 Perfect!' : '👍 Good - review the lesson notes.';
-    }
+    if(answered === 3){ const score = Object.keys(answers).filter(q => answers[q] === correct[q]).length; const bar = document.getElementById('quiz-score'); bar.classList.add('show'); document.getElementById('score-num').textContent = score + ' / 3'; document.getElementById('score-label').textContent = score === 3 ? '🎉 Perfect!' : '👍 Good - review the lesson notes.'; }
   }
-
-  function scrollToId(id){
-    document.getElementById(id).scrollIntoView({behavior:'smooth', block:'start'});
-  }
+  function scrollToId(id){ document.getElementById(id).scrollIntoView({behavior:'smooth', block:'start'}); }
 </script>
 </body>
 </html>
