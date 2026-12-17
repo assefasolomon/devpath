@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 2.1: Introduction to Chemical Bonding | Grade 11 Chemistry</title>
+  <link rel="stylesheet" href="../../../../../../css/brand.css">
+  <link rel="stylesheet" href="/css/lesson-responsive.css">
+  <style>
+    body { background: #F8FAFC; font-family: var(--font-sans, system-ui, sans-serif); margin: 0; }
+    .lesson-layout { display: grid; grid-template-columns: 260px 1fr; min-height: calc(100vh - 64px); max-width: 1200px; margin: 0 auto; align-items: start; }
+    .sidebar { background: #fff; border-right: 1px solid var(--border); padding: 1.5rem; position: sticky; top: 64px; max-height: calc(100vh - 64px); overflow-y: auto; }
+    .sidebar-title { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--text-muted); margin-bottom: 1rem; padding-bottom: .75rem; border-bottom: 1px solid var(--border); }
+    .sidebar-section { margin-bottom: 1.25rem; }
+    .sidebar-section-title { font-size: .72rem; font-weight: 700; color: var(--brand-primary); text-transform: uppercase; letter-spacing: .06em; margin-bottom: .5rem; }
+    .sidebar-link { display: flex; align-items: center; gap: 8px; padding: .4rem .5rem; border-radius: var(--radius); font-size: .82rem; color: var(--text-muted); text-decoration: none; cursor: pointer; transition: all var(--transition); border: none; background: none; width: 100%; text-align: left; font-family: var(--font-sans); }
+    .sidebar-link:hover { background: var(--surface-2); color: var(--brand-primary); }
+    .sidebar-link.active { background: var(--brand-light); color: var(--brand-primary); font-weight: 600; }
+    .sidebar-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
+    .lesson-main { padding: 2.5rem 3rem; min-width: 0; overflow-x: hidden; }
+    .breadcrumb { display: flex; align-items: center; gap: 6px; font-size: .78rem; color: var(--text-muted); margin-bottom: 2rem; flex-wrap: wrap; }
+    .breadcrumb a { color: var(--brand-primary); text-decoration: none; }
+    .lesson-header { background: linear-gradient(135deg, #14532D, #166534); border-radius: var(--radius-xl); padding: 2rem 2.5rem; margin-bottom: 2.5rem; color: #fff; }
+    .lesson-unit-tag { display: inline-block; background: rgba(255,255,255,.15); font-size: .72rem; font-weight: 700; padding: 3px 12px; border-radius: 999px; margin-bottom: .875rem; letter-spacing: .05em; }
+    .lesson-header h1 { font-size: 1.75rem; font-weight: 900; margin-bottom: .5rem; }
+    .lesson-header p { color: rgba(255,255,255,.75); font-size: .9rem; line-height: 1.7; }
+    .lesson-meta { display: flex; gap: 1.5rem; margin-top: 1.25rem; flex-wrap: wrap; }
+    .lesson-meta-item { font-size: .78rem; color: rgba(255,255,255,.65); display: flex; align-items: center; gap: 5px; }
+    .lesson-meta-item strong { color: #fff; }
+    .section-block { margin-bottom: 3rem; scroll-margin-top: 80px; }
+    .section-header { display: flex; align-items: center; gap: 10px; margin-bottom: 1.25rem; padding-bottom: .875rem; border-bottom: 2px solid var(--brand-light); }
+    .section-icon { width: 36px; height: 36px; border-radius: var(--radius); background: var(--brand-primary); display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; color: #fff; }
+    .section-title-text { font-size: 1.2rem; font-weight: 800; color: var(--heading); }
+    .section-subtitle { font-size: .78rem; color: var(--text-muted); margin-top: 2px; }
+    .content-box { background: #fff; border: 1px solid var(--border); border-radius: var(--radius-xl); padding: 1.75rem; margin-bottom: 1.25rem; }
+    .definition-box { background: #F0FDF4; border: 1.5px solid #86EFAC; border-left: 5px solid var(--brand-primary); border-radius: var(--radius-xl); padding: 1.25rem 1.5rem; margin-bottom: 1.25rem; }
+    .definition-box .def-label { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--brand-primary); margin-bottom: .4rem; }
+    .definition-box p { font-size: .9rem; color: var(--heading); line-height: 1.7; margin: 0; }
+    .note-box { background: #FFFBEB; border: 1px solid #FDE68A; border-left: 5px solid #F59E0B; border-radius: var(--radius-lg); padding: 1rem 1.25rem; margin-bottom: 1.25rem; }
+    .note-box .note-label { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: #92400E; margin-bottom: .4rem; }
+    .note-box p { font-size: .875rem; color: #78350F; line-height: 1.7; margin: 0; }
+    .key-points { list-style: none; padding: 0; margin: .5rem 0; }
+    .key-points li { display: flex; align-items: flex-start; gap: .6rem; padding: .4rem 0; font-size: .875rem; color: var(--text); line-height: 1.7; border-bottom: 1px dashed var(--border); }
+    .key-points li:last-child { border-bottom: none; }
+    .key-points li::before { content: '▸'; color: var(--brand-primary); font-weight: 900; flex-shrink: 0; margin-top: 1px; }
+    
+    /* NEW VISUAL AND EXAMPLE BOXES */
+    .visual-box { background: #F8FAFC; border: 1.5px solid #cbd5e1; border-radius: var(--radius-xl); padding: 1.5rem; margin-bottom: 1.25rem; text-align: center; }
+    .visual-box-title { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: #475569; margin-bottom: 1rem; }
+    .visual-diagram { display: flex; align-items: center; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+    .atom { display: flex; flex-direction: column; align-items: center; gap: .5rem; }
+    .atom-circle { width: 60px; height: 60px; border-radius: 50%; background: #0369A1; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.1rem; box-shadow: 0 2px 8px rgba(3,105,161,0.3); }
+    .atom-circle.anion { background: #DC2626; }
+    .atom-circle.cation { background: #16A34A; }
+    .atom-label { font-size: .78rem; font-weight: 600; color: var(--heading); }
+    .arrow { font-size: 1.5rem; color: var(--brand-primary); }
+    
+    .example-box { background: #EFF6FF; border: 1.5px solid #BFDBFE; border-left: 5px solid #0369A1; border-radius: var(--radius-xl); padding: 1.25rem 1.5rem; margin-bottom: 1.25rem; }
+    .example-box .example-label { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: #0369A1; margin-bottom: .4rem; }
+    .example-box p { font-size: .875rem; color: #1e3a5f; line-height: 1.7; margin: 0 0 .5rem 0; }
+    .example-box p:last-child { margin-bottom: 0; }
+    
+    .bond-card { background: #fff; border: 1.5px solid var(--border); border-radius: var(--radius-xl); padding: 1.25rem; margin-bottom: 1rem; }
+    .bond-card-title { font-size: 1rem; font-weight: 800; color: var(--heading); margin-bottom: .5rem; display: flex; align-items: center; gap: .5rem; }
+    .bond-card p { font-size: .875rem; color: var(--text); line-height: 1.7; margin: 0; }
+    
+    .quiz-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius-xl); padding: 1.75rem; margin-bottom: 1rem; }
+    .quiz-num { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--brand-primary); margin-bottom: .5rem; }
+    .quiz-question { font-size: .95rem; font-weight: 700; color: var(--heading); margin-bottom: 1.25rem; line-height: 1.6; }
+    .quiz-options { display: flex; flex-direction: column; gap: .5rem; }
+    .quiz-option { display: flex; align-items: center; gap: .75rem; padding: .75rem 1rem; border: 1.5px solid var(--border); border-radius: var(--radius); cursor: pointer; transition: all var(--transition); font-size: .875rem; color: var(--text); }
+    .quiz-option:hover { border-color: var(--brand-accent); background: #F0FDF4; }
+    .quiz-option.correct { border-color: #16A34A; background: #F0FDF4; color: #166534; }
+    .quiz-option.wrong { border-color: #DC2626; background: #FEF2F2; color: #991B1B; }
+    .quiz-option.disabled { cursor: not-allowed; pointer-events: none; }
+    .option-letter { width: 28px; height: 28px; border-radius: 50%; background: var(--surface-2); color: var(--text-muted); display: flex; align-items: center; justify-content: center; font-size: .78rem; font-weight: 700; flex-shrink: 0; }
+    .quiz-option.correct .option-letter { background: #16A34A; color: #fff; }
+    .quiz-option.wrong .option-letter { background: #DC2626; color: #fff; }
+    .quiz-feedback { margin-top: .875rem; padding: .75rem 1rem; border-radius: var(--radius); font-size: .82rem; line-height: 1.6; display: none; }
+    .quiz-feedback.show { display: block; }
+    .quiz-feedback.correct { background: #F0FDF4; border: 1px solid #BBF7D0; color: #166534; }
+    .quiz-feedback.wrong { background: #FEF2F2; border: 1px solid #FECACA; color: #991B1B; }
+    .quiz-score-bar { background: #fff; border: 1.5px solid var(--brand-accent); border-radius: var(--radius-xl); padding: 1.5rem; text-align: center; margin-top: 1.5rem; display: none; }
+    .quiz-score-bar.show { display: block; }
+    .score-num { font-size: 2.5rem; font-weight: 900; color: var(--brand-primary); }
+    .score-label { font-size: .875rem; color: var(--text-muted); margin-top: .25rem; }
+    .resource-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius-xl); padding: 1.25rem 1.5rem; display: flex; align-items: center; gap: 1rem; text-decoration: none; color: inherit; transition: all var(--transition); margin-bottom: .875rem; }
+    .resource-card:hover { border-color: #FF0000; box-shadow: 0 4px 12px rgba(255,0,0,.08); transform: translateX(4px); }
+    .resource-yt-icon { width: 44px; height: 44px; border-radius: var(--radius); background: #FF0000; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #fff; font-size: 1.2rem; }
+    .resource-title { font-size: .9rem; font-weight: 700; color: var(--heading); }
+    .resource-channel { font-size: .75rem; color: var(--text-muted); margin-top: 2px; }
+    .resource-arrow { margin-left: auto; color: var(--text-muted); font-size: 1.1rem; flex-shrink: 0; }
+    .lesson-nav { display: flex; justify-content: space-between; align-items: center; padding-top: 2rem; margin-top: 2rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+    @media (max-width: 768px) {
+      .lesson-layout { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+      .lesson-main { padding: 1.5rem 1rem; }
+      .lesson-header { padding: 1.5rem; }
+      .lesson-header h1 { font-size: 1.4rem; }
+      .section-title-text { font-size: 1.1rem; }
+      .content-box { padding: 1.25rem; }
+      .definition-box { padding: 1rem; }
+      .lesson-nav { flex-direction: column; align-items: stretch; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="fsh-nav">
+  <a href="../../../../../../index.html" class="fsh-logo">
+    <div class="fsh-logo-icon"><svg viewBox="0 0 24 24" stroke="#fff" fill="none" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+    <div class="fsh-logo-text"><span class="fsh-logo-name">Freelance Skills Hub</span><span class="fsh-logo-tag">Grade 11 - Chemistry</span></div>
+  </a>
+  <div class="fsh-nav-actions">
+    <a href="../index.html" class="btn btn-ghost btn-sm">← Unit 2</a>
+    <a href="../../../../../../dashboard.html" class="btn btn-primary btn-sm">Dashboard</a>
+  </div>
+</nav>
+
+<div class="lesson-layout">
+  <aside class="sidebar">
+    <div class="sidebar-title">Unit 2 · Lesson 1</div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">In this lesson</div>
+      <button class="sidebar-link active" onclick="scrollToId('intro')"><div class="sidebar-dot"></div> Introduction</button>
+      <button class="sidebar-link" onclick="scrollToId('octet')"><div class="sidebar-dot"></div> The Octet Rule</button>
+      <button class="sidebar-link" onclick="scrollToId('types')"><div class="sidebar-dot"></div> Types of Bonding</button>
+      <button class="sidebar-link" onclick="scrollToId('ionic-visual')"><div class="sidebar-dot"></div> Ionic Bond Example</button>
+      <button class="sidebar-link" onclick="scrollToId('covalent-visual')"><div class="sidebar-dot"></div> Covalent Bond Example</button>
+      <button class="sidebar-link" onclick="scrollToId('quiz')"><div class="sidebar-dot"></div> Quiz (3 Questions)</button>
+      <button class="sidebar-link" onclick="scrollToId('resources')"><div class="sidebar-dot"></div> Online Resources</button>
+      <button class="sidebar-link" onclick="scrollToId('summary')"><div class="sidebar-dot"></div> Summary</button>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Unit 2 Lessons</div>
+      <a href="lesson-2-1.html" class="sidebar-link active"><div class="sidebar-dot"></div> L1: Intro to Bonding</a>
+      <a href="lesson-2-2.html" class="sidebar-link"><div class="sidebar-dot"></div> L2: Ionic Bonds</a>
+      <a href="lesson-2-3.html" class="sidebar-link"><div class="sidebar-dot"></div> L3: Covalent Bonds</a>
+      <a href="lesson-2-4.html" class="sidebar-link"><div class="sidebar-dot"></div> L4: Metallic Bonding</a>
+      <a href="lesson-2-5.html" class="sidebar-link"><div class="sidebar-dot"></div> L5: Bonding Theories</a>
+      <a href="lesson-2-6.html" class="sidebar-link"><div class="sidebar-dot"></div> L6: Types of Crystals</a>
+    </div>
+  </aside>
+
+  <main class="lesson-main">
+    <div class="breadcrumb">
+      <a href="../../../../../../index.html">Home</a> ›
+      <a href="../../../../index.html">Grade 11</a> ›
+      <a href="../../../index.html">Natural Science</a> ›
+      <a href="../index.html">Chemistry</a> ›
+      <a href="index.html">Unit 2</a> ›
+      Lesson 2.1
+    </div>
+
+    <div class="lesson-header">
+      <div class="lesson-unit-tag">Unit 2 · Chemical Bonding · MoE Textbook §2.1</div>
+      <h1>Introduction to Chemical Bonding</h1>
+      <p>Why do atoms join together? The octet rule, types of bonds, and visual examples of how atoms form compounds.</p>
+      <div class="lesson-meta">
+        <div class="lesson-meta-item">📖 <strong>Reading:</strong> ~20 min</div>
+        <div class="lesson-meta-item">🎯 <strong>Quiz:</strong> 3 questions</div>
+      </div>
+    </div>
+
+    <div class="section-block" id="intro">
+      <div class="section-header"><div class="section-icon">🎯</div>
+        <div><div class="section-title-text">Introduction</div><div class="section-subtitle">Why atoms bond</div></div>
+      </div>
+      <div class="content-box">
+        <p style="font-size:.95rem;line-height:1.8;color:var(--text);margin-bottom:1rem">
+          Atoms are rarely found in isolation. Most elements exist as molecules or compounds because atoms are more stable when they have a full outer shell of electrons. A <strong>chemical bond</strong> is the attractive force that holds atoms together in a compound.
+        </p>
+        <div class="definition-box">
+          <div class="def-label">📌 Chemical Bond</div>
+          <p>A chemical bond is the force of attraction between atoms that holds them together in a molecule or compound. It forms when atoms share, gain, or lose electrons to achieve a more stable electron arrangement.</p>
+        </div>
+        <div class="note-box">
+          <div class="note-label">📝 Deep Insight</div>
+          <p>Why do atoms bond? Because bonding lowers the total energy of the system. Atoms in a bonded state are more stable than isolated atoms. The driving force is the tendency of atoms to achieve a stable, noble-gas-like electron configuration.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-block" id="octet">
+      <div class="section-header"><div class="section-icon">8️⃣</div>
+        <div><div class="section-title-text">The Octet Rule</div><div class="section-subtitle">Eight is great</div></div>
+      </div>
+      <div class="content-box">
+        <div class="definition-box">
+          <div class="def-label">📌 The Octet Rule</div>
+          <p>Atoms tend to gain, lose, or share electrons to achieve a full outer shell of <strong>eight electrons</strong> (an octet). This gives them the stable electron configuration of a noble gas. (Hydrogen and helium follow the <strong>duet rule</strong> — two electrons in their outer shell.)</p>
+        </div>
+        <div class="visual-box">
+          <div class="visual-box-title">Visual: The Octet Rule in Action — Sodium Chloride (NaCl)</div>
+          <div class="visual-diagram">
+            <div class="atom">
+              <div class="atom-circle">Na</div>
+              <div class="atom-label">11 protons<br>11 electrons</div>
+            </div>
+            <div class="arrow">→</div>
+            <div class="atom">
+              <div class="atom-circle cation">Na⁺</div>
+              <div class="atom-label">Loses 1 electron<br>→ 10 electrons</div>
+            </div>
+            <div class="arrow">+</div>
+            <div class="atom">
+              <div class="atom-circle">Cl</div>
+              <div class="atom-label">17 protons<br>17 electrons</div>
+            </div>
+            <div class="arrow">→</div>
+            <div class="atom">
+              <div class="atom-circle anion">Cl⁻</div>
+              <div class="atom-label">Gains 1 electron<br>→ 18 electrons</div>
+            </div>
+          </div>
+        </div>
+        <div class="example-box">
+          <div class="example-label">🔍 Deep Explanation</div>
+          <p>Sodium (Na) has 11 electrons: 2, 8, 1. It is much easier to lose its 1 outer electron than to gain 7. When Na loses 1 electron, it becomes Na⁺ with configuration 2, 8 — a stable octet.</p>
+          <p>Chlorine (Cl) has 17 electrons: 2, 8, 7. It needs just 1 more electron to complete its outer shell. When Cl gains 1 electron, it becomes Cl⁻ with configuration 2, 8, 8 — a stable octet.</p>
+          <p>The two ions attract each other electrostatically to form an ionic bond in NaCl. Both ions are more stable together than the original atoms were.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-block" id="types">
+      <div class="section-header"><div class="section-icon">🔗</div>
+        <div><div class="section-title-text">Types of Chemical Bonding</div><div class="section-subtitle">Three main types</div></div>
+      </div>
+      <div class="content-box">
+        <div class="bond-card">
+          <div class="bond-card-title">⚡ Ionic Bond</div>
+          <p>A bond formed by the <strong>transfer of electrons</strong> from a metal to a nonmetal. The metal loses electrons (forms cations) and the nonmetal gains electrons (forms anions). The resulting ions are held together by electrostatic attraction. Example: NaCl, MgO, CaF₂.</p>
+        </div>
+        <div class="bond-card">
+          <div class="bond-card-title">🔗 Covalent Bond</div>
+          <p>A bond formed by the <strong>sharing of electrons</strong> between two nonmetals. Neither atom completely loses or gains electrons — they share electron pairs. Example: H₂, O₂, H₂O, CH₄.</p>
+        </div>
+        <div class="bond-card">
+          <div class="bond-card-title">🌊 Metallic Bond</div>
+          <p>A bond formed between metal atoms where <strong>electrons are delocalized</strong> — they form a "sea" of electrons that are free to move throughout the metal. This explains why metals conduct electricity and heat. Example: Cu, Fe, Al, Na.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-block" id="ionic-visual">
+      <div class="section-header"><div class="section-icon">⚡</div>
+        <div><div class="section-title-text">Ionic Bond — Magnesium Oxide (MgO)</div><div class="section-subtitle">A worked example</div></div>
+      </div>
+      <div class="content-box">
+        <div class="visual-box">
+          <div class="visual-box-title">Visual: Formation of MgO</div>
+          <div class="visual-diagram">
+            <div class="atom">
+              <div class="atom-circle">Mg</div>
+              <div class="atom-label">12 electrons<br>2, 8, 2</div>
+            </div>
+            <div class="arrow">→</div>
+            <div class="atom">
+              <div class="atom-circle cation">Mg²⁺</div>
+              <div class="atom-label">Loses 2e⁻<br>2, 8</div>
+            </div>
+            <div class="arrow">+</div>
+            <div class="atom">
+              <div class="atom-circle">O</div>
+              <div class="atom-label">8 electrons<br>2, 6</div>
+            </div>
+            <div class="arrow">→</div>
+            <div class="atom">
+              <div class="atom-circle anion">O²⁻</div>
+              <div class="atom-label">Gains 2e⁻<br>2, 8</div>
+            </div>
+          </div>
+        </div>
+        <div class="example-box">
+          <div class="example-label">🔍 Deep Explanation</div>
+          <p>Magnesium has 2 valence electrons. Oxygen needs 2 electrons to complete its octet. Mg transfers its 2 electrons to O, forming Mg²⁺ and O²⁻. The electrostatic attraction between these oppositely charged ions creates the ionic bond in MgO.</p>
+          <p><strong>Key insight:</strong> The number of electrons lost by the metal must equal the number of electrons gained by the nonmetal. This is why MgO has a 1:1 ratio of Mg²⁺ to O²⁻.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-block" id="covalent-visual">
+      <div class="section-header"><div class="section-icon">🔗</div>
+        <div><div class="section-title-text">Covalent Bond — Water (H₂O)</div><div class="section-subtitle">Sharing electrons</div></div>
+      </div>
+      <div class="content-box">
+        <div class="visual-box">
+          <div class="visual-box-title">Visual: Shared Electron Pairs in H₂O</div>
+          <div class="visual-diagram">
+            <div class="atom">
+              <div class="atom-circle">H</div>
+              <div class="atom-label">1 electron</div>
+            </div>
+            <div class="arrow">⇄</div>
+            <div class="atom">
+              <div class="atom-circle">O</div>
+              <div class="atom-label">6 valence e⁻</div>
+            </div>
+            <div class="arrow">⇄</div>
+            <div class="atom">
+              <div class="atom-circle">H</div>
+              <div class="atom-label">1 electron</div>
+            </div>
+          </div>
+        </div>
+        <div class="example-box">
+          <div class="example-label">🔍 Deep Explanation</div>
+          <p>Oxygen has 6 valence electrons and needs 2 more to complete its octet. Each hydrogen has 1 electron and needs 1 more to complete its duet. Oxygen shares one electron pair with each hydrogen atom, forming two O–H covalent bonds.</p>
+          <p><strong>Result:</strong> Both hydrogen atoms now have 2 electrons (duet rule). Oxygen now has 8 electrons (octet rule). The shared electrons spend time between the nuclei, holding the atoms together.</p>
+          <p><strong>Note:</strong> Covalent bonds can be single (one shared pair), double (two shared pairs), or triple (three shared pairs). H₂O has two single bonds. O₂ has a double bond. N₂ has a triple bond.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-block" id="quiz">
+      <div class="section-header"><div class="section-icon">📝</div>
+        <div><div class="section-title-text">Lesson Quiz</div><div class="section-subtitle">Test your understanding - 3 questions</div></div>
+      </div>
+      <div class="quiz-card">
+        <div class="quiz-num">Question 1</div>
+        <div class="quiz-question">What is the octet rule?</div>
+        <div class="quiz-options">
+          <div class="quiz-option" onclick="quizAnswer(this, 'A', 1)"><div class="option-letter">A</div> Atoms want 8 neutrons in their nucleus</div>
+          <div class="quiz-option" onclick="quizAnswer(this, 'B', 1)"><div class="option-letter">B</div> Atoms tend to gain, lose, or share electrons to achieve 8 valence electrons</div>
+          <div class="quiz-option" onclick="quizAnswer(this, 'C', 1)"><div class="option-letter">C</div> Atoms must have exactly 8 protons</div>
+        </div>
+        <div class="quiz-feedback" id="qfb1"></div>
+      </div>
+
+      <div class="quiz-card">
+        <div class="quiz-num">Question 2</div>
+        <div class="quiz-question">What type of bond is formed by the transfer of electrons?</div>
+        <div class="quiz-options">
+          <div class="quiz-option" onclick="quizAnswer(this, 'A', 2)"><div class="option-letter">A</div> Covalent bond</div>
+          <div class="quiz-option" onclick="quizAnswer(this, 'B', 2)"><div class="option-letter">B</div> Ionic bond</div>
+          <div class="quiz-option" onclick="quizAnswer(this, 'C', 2)"><div class="option-letter">C</div> Metallic bond</div>
+        </div>
+        <div class="quiz-feedback" id="qfb2"></div>
+      </div>
+
+      <div class="quiz-card">
+        <div class="quiz-num">Question 3</div>
+        <div class="quiz-question">In the formation of NaCl, what happens to sodium (Na)?</div>
+        <div class="quiz-options">
+          <div class="quiz-option" onclick="quizAnswer(this, 'A', 3)"><div class="option-letter">A</div> It gains 1 electron</div>
+          <div class="quiz-option" onclick="quizAnswer(this, 'B', 3)"><div class="option-letter">B</div> It loses 1 electron</div>
+          <div class="quiz-option" onclick="quizAnswer(this, 'C', 3)"><div class="option-letter">C</div> It shares 1 electron</div>
+        </div>
+        <div class="quiz-feedback" id="qfb3"></div>
+      </div>
+
+      <div class="quiz-score-bar" id="quiz-score">
+        <div class="score-num" id="score-num">0 / 3</div>
+        <div class="score-label" id="score-label">Complete all 3 questions to see your score.</div>
+      </div>
+    </div>
+
+    <div class="section-block" id="resources">
+      <div class="section-header"><div class="section-icon">🎥</div>
+        <div><div class="section-title-text">Online Resources</div><div class="section-subtitle">Curated videos for deeper understanding</div></div>
+      </div>
+      <a href="https://www.youtube.com/results?search_query=ionic+and+covalent+bonds+chemistry" target="_blank" rel="noopener" class="resource-card">
+        <div class="resource-yt-icon">▶</div>
+        <div><div class="resource-title">Ionic vs. Covalent Bonds</div><div class="resource-channel">YouTube Search</div></div>
+        <span class="resource-arrow">→</span>
+      </a>
+      <a href="https://www.youtube.com/results?search_query=octet+rule+chemical+bonding" target="_blank" rel="noopener" class="resource-card">
+        <div class="resource-yt-icon">▶</div>
+        <div><div class="resource-title">The Octet Rule Explained</div><div class="resource-channel">YouTube Search</div></div>
+        <span class="resource-arrow">→</span>
+      </a>
+    </div>
+
+    <div class="section-block" id="summary">
+      <div class="section-header"><div class="section-icon">✅</div>
+        <div><div class="section-title-text">Summary</div><div class="section-subtitle">Key takeaways</div></div>
+      </div>
+      <div class="content-box">
+        <ul class="key-points">
+          <li>Atoms bond to achieve a stable electron configuration (octet rule).</li>
+          <li>Ionic bonds: transfer of electrons (metal → nonmetal).</li>
+          <li>Covalent bonds: sharing of electrons (nonmetal + nonmetal).</li>
+          <li>Metallic bonds: delocalized electrons in a "sea" (metal atoms).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="lesson-nav">
+      <a href="../index.html" class="btn btn-outline">← Unit 2</a>
+      <a href="lesson-2-2.html" class="btn btn-primary">Next: Lesson 2.2 →</a>
+    </div>
+  </main>
+</div>
+
+<script>
+  fetch('/api/auth/me',{credentials:'include'})
+    .then(r=>r.json()).then(d=>{if(!d.user)location.href='/login.html?reason=login_required';}).catch(()=>{});
+  const correct = {1:'B', 2:'B', 3:'B'};
+  const feedback = {
+    1:{correct:'✓ Correct! The octet rule is about achieving 8 valence electrons.',wrong:'✗ Wrong. It is about 8 valence electrons.'},
+    2:{correct:'✓ Correct! Ionic bonds involve electron transfer.',wrong:'✗ Wrong. It is ionic bonding.'},
+    3:{correct:'✓ Correct! Sodium loses 1 electron to become Na⁺.',wrong:'✗ Wrong. Na loses 1 electron.'}
+  };
+  const answers = {}; let answered = 0;
+  function quizAnswer(el, choice, qNum){
+    if(answers[qNum]) return; answers[qNum] = choice; answered++;
+    const opts = el.parentElement.querySelectorAll('.quiz-option');
+    const correct_letter = correct[qNum]; const letters = ['A','B','C','D'];
+    opts.forEach((o,i)=>{ o.classList.add('disabled'); if(letters[i] === correct_letter) o.classList.add('correct'); else if(letters[i] === choice && choice !== correct_letter) o.classList.add('wrong'); });
+    const fb = document.getElementById('qfb'+qNum); const ok = choice === correct_letter;
+    fb.textContent = ok ? feedback[qNum].correct : feedback[qNum].wrong;
+    fb.className = 'quiz-feedback show ' + (ok ? 'correct' : 'wrong');
+    if(answered === 3){ const score = Object.keys(answers).filter(q => answers[q] === correct[q]).length; const bar = document.getElementById('quiz-score'); bar.classList.add('show'); document.getElementById('score-num').textContent = score + ' / 3'; document.getElementById('score-label').textContent = score === 3 ? '🎉 Perfect!' : '👍 Good - review the lesson notes.'; }
+  }
+  function scrollToId(id){ document.getElementById(id).scrollIntoView({behavior:'smooth', block:'start'}); }
+</script>
+</body>
+</html>
