@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lesson 2.2: Invertebrates and Vertebrates | Grade 11 Biology</title>
+  <title>Lesson 2.2: Reproduction in Animals | Grade 11 Biology</title>
   <link rel="stylesheet" href="../../../../../../css/brand.css">
   <link rel="stylesheet" href="/css/lesson-responsive.css">
   <style>
@@ -46,9 +46,9 @@
     .visual-box { background: #F8FAFC; border: 1.5px solid #cbd5e1; border-radius: var(--radius-xl); padding: 1.5rem; margin-bottom: 1.25rem; text-align: center; }
     .visual-box-title { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: #475569; margin-bottom: 1rem; }
     .visual-diagram { display: flex; align-items: center; justify-content: center; gap: 1rem; flex-wrap: wrap; }
-    .group-card { background: #fff; border: 1.5px solid var(--border); border-radius: 12px; padding: 1rem; width: 170px; text-align: center; }
-    .group-card-title { font-size: .9rem; font-weight: 800; color: #0369A1; margin-bottom: .5rem; }
-    .group-card p { font-size: .78rem; color: var(--text-muted); line-height: 1.5; margin: 0; }
+    .repro-card { background: #fff; border: 1.5px solid var(--border); border-radius: 12px; padding: 1rem; width: 170px; text-align: center; }
+    .repro-card-title { font-size: .9rem; font-weight: 800; color: #0369A1; margin-bottom: .5rem; }
+    .repro-card p { font-size: .78rem; color: var(--text-muted); line-height: 1.5; margin: 0; }
     .example-box { background: #EFF6FF; border: 1.5px solid #BFDBFE; border-left: 5px solid #0369A1; border-radius: var(--radius-xl); padding: 1.25rem 1.5rem; margin-bottom: 1.25rem; }
     .example-box .example-label { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: #0369A1; margin-bottom: .4rem; }
     .example-box p { font-size: .875rem; color: #1e3a5f; line-height: 1.7; margin: 0 0 .5rem 0; }
@@ -112,8 +112,9 @@
     <div class="sidebar-section">
       <div class="sidebar-section-title">In this lesson</div>
       <button class="sidebar-link active" onclick="scrollToId('intro')"><div class="sidebar-dot"></div> Introduction</button>
-      <button class="sidebar-link" onclick="scrollToId('invertebrates')"><div class="sidebar-dot"></div> Invertebrates</button>
-      <button class="sidebar-link" onclick="scrollToId('vertebrates')"><div class="sidebar-dot"></div> Vertebrates</button>
+      <button class="sidebar-link" onclick="scrollToId('asexual')"><div class="sidebar-dot"></div> Asexual Reproduction</button>
+      <button class="sidebar-link" onclick="scrollToId('sexual')"><div class="sidebar-dot"></div> Sexual Reproduction</button>
+      <button class="sidebar-link" onclick="scrollToId('fertilization')"><div class="sidebar-dot"></div> Fertilization &amp; Development</button>
       <button class="sidebar-link" onclick="scrollToId('quiz')"><div class="sidebar-dot"></div> Quiz (3 Questions)</button>
       <button class="sidebar-link" onclick="scrollToId('resources')"><div class="sidebar-dot"></div> Online Resources</button>
       <button class="sidebar-link" onclick="scrollToId('summary')"><div class="sidebar-dot"></div> Summary</button>
@@ -121,12 +122,10 @@
     <div class="sidebar-section">
       <div class="sidebar-section-title">Unit 2 Lessons</div>
       <a href="lesson-2-1.html" class="sidebar-link"><div class="sidebar-dot"></div> L1: Characteristics of Animals</a>
-      <a href="lesson-2-2.html" class="sidebar-link active"><div class="sidebar-dot"></div> L2: Invertebrates & Vertebrates</a>
-      <a href="lesson-2-3.html" class="sidebar-link"><div class="sidebar-dot"></div> L3: Reproduction in Animals</a>
-      <a href="lesson-2-4.html" class="sidebar-link"><div class="sidebar-dot"></div> L4: Economic Importance of Insects</a>
-      <a href="lesson-2-5.html" class="sidebar-link"><div class="sidebar-dot"></div> L5: Animal Behavior</a>
-      <a href="lesson-2-6.html" class="sidebar-link"><div class="sidebar-dot"></div> L6: Homeostasis in Animals</a>
-      <a href="lesson-2-7.html" class="sidebar-link"><div class="sidebar-dot"></div> L7: Renowned Zoologists in Ethiopia</a>
+      <a href="lesson-2-2.html" class="sidebar-link active"><div class="sidebar-dot"></div> L2: Reproduction in Animals</a>
+      <a href="lesson-2-3.html" class="sidebar-link"><div class="sidebar-dot"></div> L3: Economic Importance</a>
+      <a href="lesson-2-4.html" class="sidebar-link"><div class="sidebar-dot"></div> L4: Animal Behavior</a>
+      <a href="lesson-2-5.html" class="sidebar-link"><div class="sidebar-dot"></div> L5: Homeostasis</a>
     </div>
   </aside>
 
@@ -142,8 +141,8 @@
 
     <div class="lesson-header">
       <div class="lesson-unit-tag">Unit 2 · Animals · MoE Textbook §2.2</div>
-      <h1>Invertebrates and Vertebrates</h1>
-      <p>The two major groups of animals — their characteristics and examples.</p>
+      <h1>Reproduction in Animals</h1>
+      <p>How animals produce offspring — asexual and sexual reproduction, fertilization, and development.</p>
       <div class="lesson-meta">
         <div class="lesson-meta-item">📖 <strong>Reading:</strong> ~20 min</div>
         <div class="lesson-meta-item">🎯 <strong>Quiz:</strong> 3 questions</div>
@@ -152,72 +151,106 @@
 
     <div class="section-block" id="intro">
       <div class="section-header"><div class="section-icon">🎯</div>
-        <div><div class="section-title-text">Introduction</div><div class="section-subtitle">Two major animal groups</div></div>
+        <div><div class="section-title-text">Introduction</div><div class="section-subtitle">Why reproduction matters</div></div>
       </div>
       <div class="content-box">
         <div class="definition-box">
-          <div class="def-label">📌 Classification of Animals</div>
-          <p>Animals are classified into two major groups: <strong>invertebrates</strong> (animals without a backbone) and <strong>vertebrates</strong> (animals with a backbone).</p>
+          <div class="def-label">📌 Reproduction</div>
+          <p>Reproduction is the biological process by which organisms produce new individuals (offspring), ensuring the continuation of their species. Animals reproduce either asexually or sexually.</p>
         </div>
         <p style="font-size:.95rem;line-height:1.8;color:var(--text)">
-          Invertebrates make up about 95% of all animal species. Vertebrates — animals with a backbone — are much fewer but include the largest and most familiar animals.
+          Reproduction is essential for the survival of every species. Without it, populations would decline and eventually disappear. Animals have evolved many strategies for reproduction, each adapted to their environment and lifestyle.
         </p>
       </div>
     </div>
 
-    <div class="section-block" id="invertebrates">
-      <div class="section-header"><div class="section-icon">🐛</div>
-        <div><div class="section-title-text">Invertebrates</div><div class="section-subtitle">Animals without a backbone</div></div>
+    <div class="section-block" id="asexual">
+      <div class="section-header"><div class="section-icon">🧬</div>
+        <div><div class="section-title-text">Asexual Reproduction</div><div class="section-subtitle">One parent, identical offspring</div></div>
       </div>
       <div class="content-box">
-        <ul class="key-points">
-          <li><strong>Insects:</strong> Ants, bees, butterflies — 6 legs, 3 body parts.</li>
-          <li><strong>Arachnids:</strong> Spiders, scorpions — 8 legs, 2 body parts.</li>
-          <li><strong>Crustaceans:</strong> Crabs, lobsters — mostly aquatic.</li>
-          <li><strong>Mollusks:</strong> Snails, octopuses, clams — soft-bodied.</li>
-          <li><strong>Annelids:</strong> Earthworms, leeches — segmented bodies.</li>
-          <li><strong>Echinoderms:</strong> Starfish, sea urchins — spiny skin.</li>
-          <li><strong>Cnidarians:</strong> Jellyfish, corals — stinging cells.</li>
-        </ul>
         <div class="visual-box">
-          <div class="visual-box-title">Visual: Major Groups of Invertebrates</div>
+          <div class="visual-box-title">Visual: Types of Asexual Reproduction</div>
           <div class="visual-diagram">
-            <div class="group-card">
-              <div class="group-card-title">Insects</div>
-              <p>6 legs, 3 body parts</p>
+            <div class="repro-card">
+              <div class="repro-card-title">Budding</div>
+              <p>A new individual grows from the parent's body (e.g., hydra).</p>
             </div>
-            <div class="group-card">
-              <div class="group-card-title">Arachnids</div>
-              <p>8 legs, 2 body parts</p>
+            <div class="repro-card">
+              <div class="repro-card-title">Fission</div>
+              <p>The parent splits into two (e.g., some worms, amoeba).</p>
             </div>
-            <div class="group-card">
-              <div class="group-card-title">Mollusks</div>
-              <p>Soft-bodied, often with shells</p>
+            <div class="repro-card">
+              <div class="repro-card-title">Fragmentation</div>
+              <p>Body parts regenerate into new individuals (e.g., starfish).</p>
             </div>
-            <div class="group-card">
-              <div class="group-card-title">Annelids</div>
-              <p>Segmented worms</p>
+            <div class="repro-card">
+              <div class="repro-card-title">Parthenogenesis</div>
+              <p>Unfertilized eggs develop into offspring (e.g., some insects).</p>
             </div>
           </div>
+        </div>
+        <ul class="key-points">
+          <li><strong>One parent:</strong> Only one parent is involved; no gametes (sex cells) are required.</li>
+          <li><strong>Identical offspring:</strong> Offspring are genetically identical to the parent (clones).</li>
+          <li><strong>Fast and efficient:</strong> Allows rapid population growth in favorable conditions.</li>
+          <li><strong>No genetic variation:</strong> Offspring lack genetic diversity, making populations vulnerable to environmental change.</li>
+        </ul>
+        <div class="example-box">
+          <div class="example-label">🔍 Deep Explanation</div>
+          <p>Asexual reproduction is advantageous when conditions are stable and resources are plentiful — a single individual can quickly populate a new habitat. However, because all offspring are genetically identical, a single disease or environmental change could wipe out the entire population. This is why many animals use sexual reproduction instead, or alternate between the two.</p>
         </div>
       </div>
     </div>
 
-    <div class="section-block" id="vertebrates">
-      <div class="section-header"><div class="section-icon">🐟</div>
-        <div><div class="section-title-text">Vertebrates</div><div class="section-subtitle">Animals with a backbone</div></div>
+    <div class="section-block" id="sexual">
+      <div class="section-header"><div class="section-icon">💞</div>
+        <div><div class="section-title-text">Sexual Reproduction</div><div class="section-subtitle">Two parents, genetic diversity</div></div>
       </div>
       <div class="content-box">
         <ul class="key-points">
-          <li><strong>Fish:</strong> Aquatic, gills, scales.</li>
-          <li><strong>Amphibians:</strong> Frogs, salamanders — live in water and land.</li>
-          <li><strong>Reptiles:</strong> Snakes, lizards, crocodiles — dry skin, scales.</li>
-          <li><strong>Birds:</strong> Feathers, wings, lay eggs.</li>
-          <li><strong>Mammals:</strong> Hair, warm-blooded, produce milk for young.</li>
+          <li><strong>Two parents:</strong> Usually involves a male and a female, each producing gametes (sperm and egg).</li>
+          <li><strong>Gametes:</strong> Haploid sex cells produced by meiosis — sperm (male) and egg (female).</li>
+          <li><strong>Fertilization:</strong> The fusion of sperm and egg forms a diploid zygote.</li>
+          <li><strong>Genetic variation:</strong> Offspring inherit a mix of genes from both parents, creating diversity.</li>
+          <li><strong>Advantage:</strong> Genetic diversity helps populations adapt to changing environments and resist disease.</li>
         </ul>
         <div class="note-box">
           <div class="note-label">📝 Deep Insight</div>
-          <p>Why do vertebrates have a backbone? The backbone (vertebral column) provides structural support, protects the spinal cord, and gives attachment points for muscles. This allows vertebrates to support their body weight on land — something most invertebrates cannot do at large body sizes.</p>
+          <p>Sexual reproduction is more energetically costly than asexual reproduction — animals must find mates, produce gametes, and often care for offspring. But the genetic diversity it creates is a huge evolutionary advantage: it allows populations to adapt to new challenges, such as changing climates or new diseases.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-block" id="fertilization">
+      <div class="section-header"><div class="section-icon">🔬</div>
+        <div><div class="section-title-text">Fertilization and Development</div><div class="section-subtitle">From gametes to offspring</div></div>
+      </div>
+      <div class="content-box">
+        <div class="visual-box">
+          <div class="visual-box-title">Visual: Fertilization Types</div>
+          <div class="visual-diagram">
+            <div class="repro-card">
+              <div class="repro-card-title">External Fertilization</div>
+              <p>Eggs and sperm unite outside the body (e.g., fish, frogs).</p>
+            </div>
+            <div class="repro-card">
+              <div class="repro-card-title">Internal Fertilization</div>
+              <p>Eggs and sperm unite inside the female's body (e.g., mammals, birds).</p>
+            </div>
+          </div>
+        </div>
+        <ul class="key-points">
+          <li><strong>External fertilization:</strong> Common in aquatic animals (fish, amphibians). Requires water for sperm to swim to eggs; produces many eggs with low survival rate.</li>
+          <li><strong>Internal fertilization:</strong> Common in land animals (reptiles, birds, mammals). Protects gametes from drying out; produces fewer eggs with higher survival rate.</li>
+          <li><strong>Development:</strong> After fertilization, the zygote divides (cleavage) and develops into an embryo, then into a new individual.</li>
+          <li><strong>Oviparous:</strong> Animals that lay eggs (e.g., birds, reptiles, fish).</li>
+          <li><strong>Viviparous:</strong> Animals that give birth to live young (e.g., most mammals).</li>
+          <li><strong>Ovoviviparous:</strong> Eggs hatch inside the mother's body (e.g., some snakes, sharks).</li>
+        </ul>
+        <div class="example-box">
+          <div class="example-label">🔍 Deep Explanation</div>
+          <p>The choice between external and internal fertilization reflects an animal's environment and lifestyle. Aquatic animals can release gametes into water because sperm can swim to eggs. Land animals need internal fertilization because gametes would dry out in air. Internal fertilization also allows parents to protect and nurture developing offspring, increasing their chances of survival.</p>
         </div>
       </div>
     </div>
@@ -228,33 +261,33 @@
       </div>
       <div class="quiz-card">
         <div class="quiz-num">Question 1</div>
-        <div class="quiz-question">Which group of animals has a backbone?</div>
+        <div class="quiz-question">Which type of reproduction produces genetically identical offspring?</div>
         <div class="quiz-options">
-          <div class="quiz-option" onclick="quizAnswer(this, 'A', 1)"><div class="option-letter">A</div> Invertebrates</div>
-          <div class="quiz-option" onclick="quizAnswer(this, 'B', 1)"><div class="option-letter">B</div> Vertebrates</div>
-          <div class="quiz-option" onclick="quizAnswer(this, 'C', 1)"><div class="option-letter">C</div> Both</div>
+          <div class="quiz-option" onclick="quizAnswer(this, 'A', 1)"><div class="option-letter">A</div> Sexual reproduction</div>
+          <div class="quiz-option" onclick="quizAnswer(this, 'B', 1)"><div class="option-letter">B</div> Asexual reproduction</div>
+          <div class="quiz-option" onclick="quizAnswer(this, 'C', 1)"><div class="option-letter">C</div> Both types</div>
         </div>
         <div class="quiz-feedback" id="qfb1"></div>
       </div>
 
       <div class="quiz-card">
         <div class="quiz-num">Question 2</div>
-        <div class="quiz-question">Which of the following is an invertebrate?</div>
+        <div class="quiz-question">What is internal fertilization?</div>
         <div class="quiz-options">
-          <div class="quiz-option" onclick="quizAnswer(this, 'A', 2)"><div class="option-letter">A</div> Frog</div>
-          <div class="quiz-option" onclick="quizAnswer(this, 'B', 2)"><div class="option-letter">B</div> Butterfly</div>
-          <div class="quiz-option" onclick="quizAnswer(this, 'C', 2)"><div class="option-letter">C</div> Snake</div>
+          <div class="quiz-option" onclick="quizAnswer(this, 'A', 2)"><div class="option-letter">A</div> Fertilization that occurs outside the body in water</div>
+          <div class="quiz-option" onclick="quizAnswer(this, 'B', 2)"><div class="option-letter">B</div> Fertilization that occurs inside the female's body</div>
+          <div class="quiz-option" onclick="quizAnswer(this, 'C', 2)"><div class="option-letter">C</div> Fertilization without gametes</div>
         </div>
         <div class="quiz-feedback" id="qfb2"></div>
       </div>
 
       <div class="quiz-card">
         <div class="quiz-num">Question 3</div>
-        <div class="quiz-question">Which group of vertebrates has feathers and wings?</div>
+        <div class="quiz-question">Which animals are described as viviparous?</div>
         <div class="quiz-options">
-          <div class="quiz-option" onclick="quizAnswer(this, 'A', 3)"><div class="option-letter">A</div> Fish</div>
-          <div class="quiz-option" onclick="quizAnswer(this, 'B', 3)"><div class="option-letter">B</div> Birds</div>
-          <div class="quiz-option" onclick="quizAnswer(this, 'C', 3)"><div class="option-letter">C</div> Mammals</div>
+          <div class="quiz-option" onclick="quizAnswer(this, 'A', 3)"><div class="option-letter">A</div> Animals that lay eggs</div>
+          <div class="quiz-option" onclick="quizAnswer(this, 'B', 3)"><div class="option-letter">B</div> Animals that give birth to live young</div>
+          <div class="quiz-option" onclick="quizAnswer(this, 'C', 3)"><div class="option-letter">C</div> Animals that reproduce asexually</div>
         </div>
         <div class="quiz-feedback" id="qfb3"></div>
       </div>
@@ -269,14 +302,14 @@
       <div class="section-header"><div class="section-icon">🎥</div>
         <div><div class="section-title-text">Online Resources</div><div class="section-subtitle">Curated videos for deeper understanding</div></div>
       </div>
-      <a href="https://www.youtube.com/results?search_query=invertebrates+and+vertebrates+biology" target="_blank" rel="noopener" class="resource-card">
+      <a href="https://www.youtube.com/results?search_query=animal+reproduction+asexual+sexual" target="_blank" rel="noopener" class="resource-card">
         <div class="resource-yt-icon">▶</div>
-        <div><div class="resource-title">Invertebrates and Vertebrates</div><div class="resource-channel">YouTube Search</div></div>
+        <div><div class="resource-title">Animal Reproduction: Asexual vs Sexual</div><div class="resource-channel">YouTube Search</div></div>
         <span class="resource-arrow">→</span>
       </a>
-      <a href="https://www.youtube.com/results?search_query=groups+of+vertebrates" target="_blank" rel="noopener" class="resource-card">
+      <a href="https://www.youtube.com/results?search_query=fertilization+in+animals+external+internal" target="_blank" rel="noopener" class="resource-card">
         <div class="resource-yt-icon">▶</div>
-        <div><div class="resource-title">The 5 Groups of Vertebrates</div><div class="resource-channel">YouTube Search</div></div>
+        <div><div class="resource-title">Fertilization in Animals</div><div class="resource-channel">YouTube Search</div></div>
         <span class="resource-arrow">→</span>
       </a>
     </div>
@@ -287,9 +320,10 @@
       </div>
       <div class="content-box">
         <ul class="key-points">
-          <li>Invertebrates: no backbone — insects, arachnids, mollusks, annelids, echinoderms, cnidarians.</li>
-          <li>Vertebrates: have a backbone — fish, amphibians, reptiles, birds, mammals.</li>
-          <li>Invertebrates make up about 95% of animal species.</li>
+          <li>Asexual reproduction involves one parent and produces genetically identical offspring.</li>
+          <li>Sexual reproduction involves two parents and produces genetically diverse offspring.</li>
+          <li>Fertilization can be external (aquatic animals) or internal (land animals).</li>
+          <li>Animals may be oviparous (egg-laying), viviparous (live-bearing), or ovoviviparous.</li>
         </ul>
       </div>
     </div>
@@ -306,9 +340,9 @@
     .then(r=>r.json()).then(d=>{if(!d.user)location.href='/login.html?reason=login_required';}).catch(()=>{});
   const correct = {1:'B', 2:'B', 3:'B'};
   const feedback = {
-    1:{correct:'✓ Correct! Vertebrates have a backbone.',wrong:'✗ Wrong. Vertebrates have a backbone.'},
-    2:{correct:'✓ Correct! A butterfly is an invertebrate (insect).',wrong:'✗ Wrong. Butterflies are invertebrates.'},
-    3:{correct:'✓ Correct! Birds have feathers and wings.',wrong:'✗ Wrong. Birds have feathers and wings.'}
+    1:{correct:'✓ Correct! Asexual reproduction produces genetically identical offspring.',wrong:'✗ Wrong. Asexual reproduction produces clones.'},
+    2:{correct:'✓ Correct! Internal fertilization occurs inside the female\'s body.',wrong:'✗ Wrong. Internal fertilization occurs inside the body.'},
+    3:{correct:'✓ Correct! Viviparous animals give birth to live young.',wrong:'✗ Wrong. Viviparous means live-bearing.'}
   };
   const answers = {}; let answered = 0;
   function quizAnswer(el, choice, qNum){
