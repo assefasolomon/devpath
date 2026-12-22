@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 4.2: Cell Division | Grade 11 Biology</title>
+  <link rel="stylesheet" href="../../../../../../css/brand.css">
+  <link rel="stylesheet" href="/css/lesson-responsive.css">
+  <style>
+    body { background: #F8FAFC; font-family: var(--font-sans, system-ui, sans-serif); margin: 0; }
+    .lesson-layout { display: grid; grid-template-columns: 260px 1fr; min-height: calc(100vh - 64px); max-width: 1200px; margin: 0 auto; align-items: start; }
+    .sidebar { background: #fff; border-right: 1px solid var(--border); padding: 1.5rem; position: sticky; top: 64px; max-height: calc(100vh - 64px); overflow-y: auto; }
+    .sidebar-title { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--text-muted); margin-bottom: 1rem; padding-bottom: .75rem; border-bottom: 1px solid var(--border); }
+    .sidebar-section { margin-bottom: 1.25rem; }
+    .sidebar-section-title { font-size: .72rem; font-weight: 700; color: var(--brand-primary); text-transform: uppercase; letter-spacing: .06em; margin-bottom: .5rem; }
+    .sidebar-link { display: flex; align-items: center; gap: 8px; padding: .4rem .5rem; border-radius: var(--radius); font-size: .82rem; color: var(--text-muted); text-decoration: none; cursor: pointer; transition: all var(--transition); border: none; background: none; width: 100%; text-align: left; font-family: var(--font-sans); }
+    .sidebar-link:hover { background: var(--surface-2); color: var(--brand-primary); }
+    .sidebar-link.active { background: var(--brand-light); color: var(--brand-primary); font-weight: 600; }
+    .sidebar-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
+    .lesson-main { padding: 2.5rem 3rem; min-width: 0; overflow-x: hidden; }
+    .breadcrumb { display: flex; align-items: center; gap: 6px; font-size: .78rem; color: var(--text-muted); margin-bottom: 2rem; flex-wrap: wrap; }
+    .breadcrumb a { color: var(--brand-primary); text-decoration: none; }
+    .lesson-header { background: linear-gradient(135deg, #14532D, #166534); border-radius: var(--radius-xl); padding: 2rem 2.5rem; margin-bottom: 2.5rem; color: #fff; }
+    .lesson-unit-tag { display: inline-block; background: rgba(255,255,255,.15); font-size: .72rem; font-weight: 700; padding: 3px 12px; border-radius: 999px; margin-bottom: .875rem; letter-spacing: .05em; }
+    .lesson-header h1 { font-size: 1.75rem; font-weight: 900; margin-bottom: .5rem; }
+    .lesson-header p { color: rgba(255,255,255,.75); font-size: .9rem; line-height: 1.7; }
+    .lesson-meta { display: flex; gap: 1.5rem; margin-top: 1.25rem; flex-wrap: wrap; }
+    .lesson-meta-item { font-size: .78rem; color: rgba(255,255,255,.65); display: flex; align-items: center; gap: 5px; }
+    .lesson-meta-item strong { color: #fff; }
+    .section-block { margin-bottom: 3rem; scroll-margin-top: 80px; }
+    .section-header { display: flex; align-items: center; gap: 10px; margin-bottom: 1.25rem; padding-bottom: .875rem; border-bottom: 2px solid var(--brand-light); }
+    .section-icon { width: 36px; height: 36px; border-radius: var(--radius); background: var(--brand-primary); display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; color: #fff; }
+    .section-title-text { font-size: 1.2rem; font-weight: 800; color: var(--heading); }
+    .section-subtitle { font-size: .78rem; color: var(--text-muted); margin-top: 2px; }
+    .content-box { background: #fff; border: 1px solid var(--border); border-radius: var(--radius-xl); padding: 1.75rem; margin-bottom: 1.25rem; }
+    .definition-box { background: #F0FDF4; border: 1.5px solid #86EFAC; border-left: 5px solid var(--brand-primary); border-radius: var(--radius-xl); padding: 1.25rem 1.5rem; margin-bottom: 1.25rem; }
+    .definition-box .def-label { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--brand-primary); margin-bottom: .4rem; }
+    .definition-box p { font-size: .9rem; color: var(--heading); line-height: 1.7; margin: 0; }
+    .note-box { background: #FFFBEB; border: 1px solid #FDE68A; border-left: 5px solid #F59E0B; border-radius: var(--radius-lg); padding: 1rem 1.25rem; margin-bottom: 1.25rem; }
+    .note-box .note-label { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: #92400E; margin-bottom: .4rem; }
+    .note-box p { font-size: .875rem; color: #78350F; line-height: 1.7; margin: 0; }
+    .key-points { list-style: none; padding: 0; margin: .5rem 0; }
+    .key-points li { display: flex; align-items: flex-start; gap: .6rem; padding: .4rem 0; font-size: .875rem; color: var(--text); line-height: 1.7; border-bottom: 1px dashed var(--border); }
+    .key-points li:last-child { border-bottom: none; }
+    .key-points li::before { content: '▸'; color: var(--brand-primary); font-weight: 900; flex-shrink: 0; margin-top: 1px; }
+    .visual-box { background: #F8FAFC; border: 1.5px solid #cbd5e1; border-radius: var(--radius-xl); padding: 1.5rem; margin-bottom: 1.25rem; text-align: center; }
+    .visual-box-title { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: #475569; margin-bottom: 1rem; }
+    .visual-diagram { display: flex; align-items: center; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+    .cell-card { background: #fff; border: 1.5px solid var(--border); border-radius: 12px; padding: 1rem; width: 170px; text-align: center; }
+    .cell-card-title { font-size: .9rem; font-weight: 800; color: #0369A1; margin-bottom: .5rem; }
+    .cell-card p { font-size: .78rem; color: var(--text-muted); line-height: 1.5; margin: 0; }
+    .example-box { background: #EFF6FF; border: 1.5px solid #BFDBFE; border-left: 5px solid #0369A1; border-radius: var(--radius-xl); padding: 1.25rem 1.5rem; margin-bottom: 1.25rem; }
+    .example-box .example-label { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: #0369A1; margin-bottom: .4rem; }
+    .example-box p { font-size: .875rem; color: #1e3a5f; line-height: 1.7; margin: 0 0 .5rem 0; }
+    .example-box p:last-child { margin-bottom: 0; }
+    .quiz-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius-xl); padding: 1.75rem; margin-bottom: 1rem; }
+    .quiz-num { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--brand-primary); margin-bottom: .5rem; }
+    .quiz-question { font-size: .95rem; font-weight: 700; color: var(--heading); margin-bottom: 1.25rem; line-height: 1.6; }
+    .quiz-options { display: flex; flex-direction: column; gap: .5rem; }
+    .quiz-option { display: flex; align-items: center; gap: .75rem; padding: .75rem 1rem; border: 1.5px solid var(--border); border-radius: var(--radius); cursor: pointer; transition: all var(--transition); font-size: .875rem; color: var(--text); }
+    .quiz-option:hover { border-color: var(--brand-accent); background: #F0FDF4; }
+    .quiz-option.correct { border-color: #16A34A; background: #F0FDF4; color: #166534; }
+    .quiz-option.wrong { border-color: #DC2626; background: #FEF2F2; color: #991B1B; }
+    .quiz-option.disabled { cursor: not-allowed; pointer-events: none; }
+    .option-letter { width: 28px; height: 28px; border-radius: 50%; background: var(--surface-2); color: var(--text-muted); display: flex; align-items: center; justify-content: center; font-size: .78rem; font-weight: 700; flex-shrink: 0; }
+    .quiz-option.correct .option-letter { background: #16A34A; color: #fff; }
+    .quiz-option.wrong .option-letter { background: #DC2626; color: #fff; }
+    .quiz-feedback { margin-top: .875rem; padding: .75rem 1rem; border-radius: var(--radius); font-size: .82rem; line-height: 1.6; display: none; }
+    .quiz-feedback.show { display: block; }
+    .quiz-feedback.correct { background: #F0FDF4; border: 1px solid #BBF7D0; color: #166534; }
+    .quiz-feedback.wrong { background: #FEF2F2; border: 1px solid #FECACA; color: #991B1B; }
+    .quiz-score-bar { background: #fff; border: 1.5px solid var(--brand-accent); border-radius: var(--radius-xl); padding: 1.5rem; text-align: center; margin-top: 1.5rem; display: none; }
+    .quiz-score-bar.show { display: block; }
+    .score-num { font-size: 2.5rem; font-weight: 900; color: var(--brand-primary); }
+    .score-label { font-size: .875rem; color: var(--text-muted); margin-top: .25rem; }
+    .resource-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius-xl); padding: 1.25rem 1.5rem; display: flex; align-items: center; gap: 1rem; text-decoration: none; color: inherit; transition: all var(--transition); margin-bottom: .875rem; }
+    .resource-card:hover { border-color: #FF0000; box-shadow: 0 4px 12px rgba(255,0,0,.08); transform: translateX(4px); }
+    .resource-yt-icon { width: 44px; height: 44px; border-radius: var(--radius); background: #FF0000; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #fff; font-size: 1.2rem; }
+    .resource-title { font-size: .9rem; font-weight: 700; color: var(--heading); }
+    .resource-channel { font-size: .75rem; color: var(--text-muted); margin-top: 2px; }
+    .resource-arrow { margin-left: auto; color: var(--text-muted); font-size: 1.1rem; flex-shrink: 0; }
+    .lesson-nav { display: flex; justify-content: space-between; align-items: center; padding-top: 2rem; margin-top: 2rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+    @media (max-width: 768px) {
+      .lesson-layout { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+      .lesson-main { padding: 1.5rem 1rem; }
+      .lesson-header { padding: 1.5rem; }
+      .lesson-header h1 { font-size: 1.4rem; }
+      .section-title-text { font-size: 1.1rem; }
+      .content-box { padding: 1.25rem; }
+      .definition-box { padding: 1rem; }
+      .lesson-nav { flex-direction: column; align-items: stretch; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="fsh-nav">
+  <a href="../../../../../../index.html" class="fsh-logo">
+    <div class="fsh-logo-icon"><svg viewBox="0 0 24 24" stroke="#fff" fill="none" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+    <div class="fsh-logo-text"><span class="fsh-logo-name">Freelance Skills Hub</span><span class="fsh-logo-tag">Grade 11 - Biology</span></div>
+  </a>
+  <div class="fsh-nav-actions">
+    <a href="../index.html" class="btn btn-ghost btn-sm">← Unit 4</a>
+    <a href="../../../../../../dashboard.html" class="btn btn-primary btn-sm">Dashboard</a>
+  </div>
+</nav>
+
+<div class="lesson-layout">
+  <aside class="sidebar">
+    <div class="sidebar-title">Unit 4 · Lesson 2</div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">In this lesson</div>
+      <button class="sidebar-link active" onclick="scrollToId('intro')"><div class="sidebar-dot"></div> Introduction</button>
+      <button class="sidebar-link" onclick="scrollToId('mitosis')"><div class="sidebar-dot"></div> Mitosis</button>
+      <button class="sidebar-link" onclick="scrollToId('meiosis')"><div class="sidebar-dot"></div> Meiosis</button>
+      <button class="sidebar-link" onclick="scrollToId('compare')"><div class="sidebar-dot"></div> Mitosis vs Meiosis</button>
+      <button class="sidebar-link" onclick="scrollToId('quiz')"><div class="sidebar-dot"></div> Quiz (3 Questions)</button>
+      <button class="sidebar-link" onclick="scrollToId('resources')"><div class="sidebar-dot"></div> Online Resources</button>
+      <button class="sidebar-link" onclick="scrollToId('summary')"><div class="sidebar-dot"></div> Summary</button>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Unit 4 Lessons</div>
+      <a href="lesson-4-1.html" class="sidebar-link"><div class="sidebar-dot"></div> L1: DNA and RNA</a>
+      <a href="lesson-4-2.html" class="sidebar-link active"><div class="sidebar-dot"></div> L2: Cell Division</a>
+      <a href="lesson-4-3.html" class="sidebar-link"><div class="sidebar-dot"></div> L3: Protein Synthesis</a>
+      <a href="lesson-4-4.html" class="sidebar-link"><div class="sidebar-dot"></div> L4: Mendelian Inheritance</a>
+      <a href="lesson-4-5.html" class="sidebar-link"><div class="sidebar-dot"></div> L5: Genetic Disorders</a>
+    </div>
+  </aside>
+
+  <main class="lesson-main">
+    <div class="breadcrumb">
+      <a href="../../../../../../index.html">Home</a> ›
+      <a href="../../../../../../index.html">Grade 11</a> ›
+      <a href="../../../../../../index.html">Natural Science</a> ›
+      <a href="../index.html">Biology</a> ›
+      <a href="index.html">Unit 4</a> ›
+      Lesson 4.2
+    </div>
+
+    <div class="lesson-header">
+      <div class="lesson-unit-tag">Unit 4 · Genetics · MoE Textbook §4.2</div>
+      <h1>Cell Division</h1>
+      <p>How cells reproduce — mitosis for growth and repair, meiosis for sexual reproduction.</p>
+      <div class="lesson-meta">
+        <div class="lesson-meta-item">📖 <strong>Reading:</strong> ~20 min</div>
+        <div class="lesson-meta-item">🎯 <strong>Quiz:</strong> 3 questions</div>
+      </div>
+    </div>
+
+    <div class="section-block" id="intro">
+      <div class="section-header"><div class="section-icon">🎯</div>
+        <div><div class="section-title-text">Introduction</div><div class="section-subtitle">Why do cells divide?</div></div>
+      </div>
+      <div class="content-box">
+        <div class="definition-box">
+          <div class="def-label">📌 Cell Division</div>
+          <p>Cell division is the process by which a parent cell divides into two or more daughter cells. It is essential for growth, repair, and reproduction in all living organisms.</p>
+        </div>
+        <p style="font-size:.95rem;line-height:1.8;color:var(--text)">
+          There are two main types of cell division: mitosis (which produces identical body cells for growth and repair) and meiosis (which produces genetically diverse gametes for sexual reproduction).
+        </p>
+      </div>
+    </div>
+
+    <div class="section-block" id="mitosis">
+      <div class="section-header"><div class="section-icon">🔬</div>
+        <div><div class="section-title-text">Mitosis</div><div class="section-subtitle">Growth and repair</div></div>
+      </div>
+      <div class="content-box">
+        <div class="visual-box">
+          <div class="visual-box-title">Visual: Stages of Mitosis</div>
+          <div class="visual-diagram">
+            <div class="cell-card">
+              <div class="cell-card-title">Prophase</div>
+              <p>Chromosomes condense; spindle fibers form.</p>
+            </div>
+            <div class="cell-card">
+              <div class="cell-card-title">Metaphase</div>
+              <p>Chromosomes line up at the cell equator.</p>
+            </div>
+            <div class="cell-card">
+              <div class="cell-card-title">Anaphase</div>
+              <p>Sister chromatids separate and move to poles.</p>
+            </div>
+            <div class="cell-card">
+              <div class="cell-card-title">Telophase</div>
+              <p>Nuclei reform; cell divides (cytokinesis).</p>
+            </div>
+          </div>
+        </div>
+        <ul class="key-points">
+          <li><strong>Purpose:</strong> Growth, repair of tissues, and asexual reproduction in some organisms.</li>
+          <li><strong>One division:</strong> A single nuclear division produces two daughter cells.</li>
+          <li><strong>Genetically identical:</strong> Daughter cells have the same number of chromosomes as the parent cell (diploid → diploid).</li>
+          <li><strong>Stages:</strong> Prophase → Metaphase → Anaphase → Telophase (followed by cytokinesis).</li>
+          <li><strong>Chromosomes:</strong> Sister chromatids separate during anaphase, ensuring each daughter cell gets a complete set.</li>
+        </ul>
+        <div class="example-box">
+          <div class="example-label">🔍 Deep Explanation</div>
+          <p>Mitosis is essential for multicellular life. When you cut your skin, mitosis produces new cells to heal the wound. When you grow, mitosis increases cell number. The key feature of mitosis is that the daughter cells are genetically identical to the parent cell — this ensures that tissues function properly and genetic information is preserved.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-block" id="meiosis">
+      <div class="section-header"><div class="section-icon">🧬</div>
+        <div><div class="section-title-text">Meiosis</div><div class="section-subtitle">Sexual reproduction and genetic diversity</div></div>
+      </div>
+      <div class="content-box">
+        <div class="visual-box">
+          <div class="visual-box-title">Visual: Key Features of Meiosis</div>
+          <div class="visual-diagram">
+            <div class="cell-card">
+              <div class="cell-card-title">Two Divisions</div>
+              <p>Meiosis I and Meiosis II produce four cells.</p>
+            </div>
+            <div class="cell-card">
+              <div class="cell-card-title">Crossing Over</div>
+              <p>Homologous chromosomes exchange genetic material.</p>
+            </div>
+            <div class="cell-card">
+              <div class="cell-card-title">Haploid Cells</div>
+              <p>Daughter cells have half the chromosome number.</p>
+            </div>
+            <div class="cell-card">
+              <div class="cell-card-title">Genetic Variation</div>
+              <p>Produces genetically diverse gametes.</p>
+            </div>
+          </div>
+        </div>
+        <ul class="key-points">
+          <li><strong>Purpose:</strong> Production of gametes (sperm and egg) for sexual reproduction.</li>
+          <li><strong>Two divisions:</strong> Meiosis I and Meiosis II produce four haploid daughter cells.</li>
+          <li><strong>Haploid:</strong> Daughter cells have half the chromosome number of the parent cell (diploid → haploid).</li>
+          <li><strong>Crossing over:</strong> Homologous chromosomes exchange genetic material during prophase I, creating new combinations of genes.</li>
+          <li><strong>Genetic variation:</strong> Meiosis produces genetically diverse gametes — essential for adaptation and evolution.</li>
+        </ul>
+        <div class="note-box">
+          <div class="note-label">📝 Deep Insight</div>
+          <p>Meiosis is the source of genetic diversity in sexually reproducing organisms. Through crossing over and independent assortment, meiosis creates gametes with unique combinations of genes. When two gametes fuse during fertilization, the resulting offspring has a unique genetic makeup — which is why siblings are never exactly alike (except identical twins).</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-block" id="compare">
+      <div class="section-header"><div class="section-icon">⚖️</div>
+        <div><div class="section-title-text">Mitosis vs Meiosis</div><div class="section-subtitle">Key differences</div></div>
+      </div>
+      <div class="content-box">
+        <div class="visual-box">
+          <div class="visual-box-title">Visual: Comparison</div>
+          <div class="visual-diagram">
+            <div class="cell-card">
+              <div class="cell-card-title">Mitosis</div>
+              <p>1 division → 2 identical diploid cells</p>
+            </div>
+            <div class="cell-card">
+              <div class="cell-card-title">Meiosis</div>
+              <p>2 divisions → 4 diverse haploid cells</p>
+            </div>
+          </div>
+        </div>
+        <ul class="key-points">
+          <li><strong>Number of divisions:</strong> Mitosis = 1; Meiosis = 2.</li>
+          <li><strong>Daughter cells:</strong> Mitosis = 2 identical diploid cells; Meiosis = 4 genetically diverse haploid cells.</li>
+          <li><strong>Chromosome number:</strong> Mitosis maintains the chromosome number; Meiosis halves it.</li>
+          <li><strong>Function:</strong> Mitosis = growth and repair; Meiosis = gamete production for sexual reproduction.</li>
+          <li><strong>Crossing over:</strong> Occurs in meiosis, not in mitosis.</li>
+        </ul>
+        <div class="example-box">
+          <div class="example-label">🔍 Deep Explanation</div>
+          <p>Understanding the difference between mitosis and meiosis is fundamental to genetics. Mitosis ensures that body cells have the correct number of chromosomes. Meiosis ensures that gametes have half the chromosome number — so that when sperm and egg fuse, the offspring has the correct diploid number. Without meiosis, the chromosome number would double with each generation.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-block" id="quiz">
+      <div class="section-header"><div class="section-icon">📝</div>
+        <div><div class="section-title-text">Lesson Quiz</div><div class="section-subtitle">Test your understanding - 3 questions</div></div>
+      </div>
+      <div class="quiz-card">
+        <div class="quiz-num">Question 1</div>
+        <div class="quiz-question">What is the main function of mitosis?</div>
+        <div class="quiz-options">
+          <div class="quiz-option" onclick="quizAnswer(this, 'A', 1)"><div class="option-letter">A</div> Producing gametes for sexual reproduction</div>
+          <div class="quiz-option" onclick="quizAnswer(this, 'B', 1)"><div class="option-letter">B</div> Growth and repair of tissues</div>
+          <div class="quiz-option" onclick="quizAnswer(this, 'C', 1)"><div class="option-letter">C</div> Creating genetic diversity</div>
+        </div>
+        <div class="quiz-feedback" id="qfb1"></div>
+      </div>
+
+      <div class="quiz-card">
+        <div class="quiz-num">Question 2</div>
+        <div class="quiz-question">How many daughter cells does meiosis produce?</div>
+        <div class="quiz-options">
+          <div class="quiz-option" onclick="quizAnswer(this, 'A', 2)"><div class="option-letter">A</div> Two identical diploid cells</div>
+          <div class="quiz-option" onclick="quizAnswer(this, 'B', 2)"><div class="option-letter">B</div> Four genetically diverse haploid cells</div>
+          <div class="quiz-option" onclick="quizAnswer(this, 'C', 2)"><div class="option-letter">C</div> One diploid cell</div>
+        </div>
+        <div class="quiz-feedback" id="qfb2"></div>
+      </div>
+
+      <div class="quiz-card">
+        <div class="quiz-num">Question 3</div>
+        <div class="quiz-question">During which process does crossing over occur?</div>
+        <div class="quiz-options">
+          <div class="quiz-option" onclick="quizAnswer(this, 'A', 3)"><div class="option-letter">A</div> Mitosis</div>
+          <div class="quiz-option" onclick="quizAnswer(this, 'B', 3)"><div class="option-letter">B</div> Meiosis</div>
+          <div class="quiz-option" onclick="quizAnswer(this, 'C', 3)"><div class="option-letter">C</div> Both mitosis and meiosis</div>
+        </div>
+        <div class="quiz-feedback" id="qfb3"></div>
+      </div>
+
+      <div class="quiz-score-bar" id="quiz-score">
+        <div class="score-num" id="score-num">0 / 3</div>
+        <div class="score-label" id="score-label">Complete all 3 questions to see your score.</div>
+      </div>
+    </div>
+
+    <div class="section-block" id="resources">
+      <div class="section-header"><div class="section-icon">🎥</div>
+        <div><div class="section-title-text">Online Resources</div><div class="section-subtitle">Curated videos for deeper understanding</div></div>
+      </div>
+      <a href="https://www.youtube.com/results?search_query=mitosis+cell+division+biology" target="_blank" rel="noopener" class="resource-card">
+        <div class="resource-yt-icon">▶</div>
+        <div><div class="resource-title">Mitosis Explained</div><div class="resource-channel">YouTube Search</div></div>
+        <span class="resource-arrow">→</span>
+      </a>
+      <a href="https://www.youtube.com/results?search_query=meiosis+crossing+over" target="_blank" rel="noopener" class="resource-card">
+        <div class="resource-yt-icon">▶</div>
+        <div><div class="resource-title">Meiosis and Crossing Over</div><div class="resource-channel">YouTube Search</div></div>
+        <span class="resource-arrow">→</span>
+      </a>
+    </div>
+
+    <div class="section-block" id="summary">
+      <div class="section-header"><div class="section-icon">✅</div>
+        <div><div class="section-title-text">Summary</div><div class="section-subtitle">Key takeaways</div></div>
+      </div>
+      <div class="content-box">
+        <ul class="key-points">
+          <li>Mitosis produces two genetically identical diploid cells for growth and repair.</li>
+          <li>Meiosis produces four genetically diverse haploid cells (gametes) for sexual reproduction.</li>
+          <li>Crossing over during meiosis creates genetic variation.</li>
+          <li>Mitosis has one division; meiosis has two divisions.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="lesson-nav">
+      <a href="lesson-4-1.html" class="btn btn-outline">← Lesson 4.1</a>
+      <a href="lesson-4-3.html" class="btn btn-primary">Next: Lesson 4.3 →</a>
+    </div>
+  </main>
+</div>
+
+<script>
+  fetch('/api/auth/me',{credentials:'include'})
+    .then(r=>r.json()).then(d=>{if(!d.user)location.href='/login.html?reason=login_required';}).catch(()=>{});
+  const correct = {1:'B', 2:'B', 3:'B'};
+  const feedback = {
+    1:{correct:'✓ Correct! Mitosis is for growth and repair.',wrong:'✗ Wrong. Mitosis is for growth and repair.'},
+    2:{correct:'✓ Correct! Meiosis produces four genetically diverse haploid cells.',wrong:'✗ Wrong. Meiosis produces four haploid cells.'},
+    3:{correct:'✓ Correct! Crossing over occurs during meiosis.',wrong:'✗ Wrong. Crossing over occurs in meiosis.'}
+  };
+  const answers = {}; let answered = 0;
+  function quizAnswer(el, choice, qNum){
+    if(answers[qNum]) return; answers[qNum] = choice; answered++;
+    const opts = el.parentElement.querySelectorAll('.quiz-option');
+    const correct_letter = correct[qNum]; const letters = ['A','B','C','D'];
+    opts.forEach((o,i)=>{ o.classList.add('disabled'); if(letters[i] === correct_letter) o.classList.add('correct'); else if(letters[i] === choice && choice !== correct_letter) o.classList.add('wrong'); });
+    const fb = document.getElementById('qfb'+qNum); const ok = choice === correct_letter;
+    fb.textContent = ok ? feedback[qNum].correct : feedback[qNum].wrong;
+    fb.className = 'quiz-feedback show ' + (ok ? 'correct' : 'wrong');
+    if(answered === 3){ const score = Object.keys(answers).filter(q => answers[q] === correct[q]).length; const bar = document.getElementById('quiz-score'); bar.classList.add('show'); document.getElementById('score-num').textContent = score + ' / 3'; document.getElementById('score-label').textContent = score === 3 ? '🎉 Perfect!' : '👍 Good - review the lesson notes.'; }
+  }
+  function scrollToId(id){ document.getElementById(id).scrollIntoView({behavior:'smooth', block:'start'}); }
+</script>
+</body>
+</html>
