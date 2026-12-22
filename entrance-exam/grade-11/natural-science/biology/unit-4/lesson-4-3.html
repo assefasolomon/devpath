@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 4.3: Protein Synthesis | Grade 11 Biology</title>
+  <link rel="stylesheet" href="../../../../../../css/brand.css">
+  <link rel="stylesheet" href="/css/lesson-responsive.css">
+  <style>
+    body { background: #F8FAFC; font-family: var(--font-sans, system-ui, sans-serif); margin: 0; }
+    .lesson-layout { display: grid; grid-template-columns: 260px 1fr; min-height: calc(100vh - 64px); max-width: 1200px; margin: 0 auto; align-items: start; }
+    .sidebar { background: #fff; border-right: 1px solid var(--border); padding: 1.5rem; position: sticky; top: 64px; max-height: calc(100vh - 64px); overflow-y: auto; }
+    .sidebar-title { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--text-muted); margin-bottom: 1rem; padding-bottom: .75rem; border-bottom: 1px solid var(--border); }
+    .sidebar-section { margin-bottom: 1.25rem; }
+    .sidebar-section-title { font-size: .72rem; font-weight: 700; color: var(--brand-primary); text-transform: uppercase; letter-spacing: .06em; margin-bottom: .5rem; }
+    .sidebar-link { display: flex; align-items: center; gap: 8px; padding: .4rem .5rem; border-radius: var(--radius); font-size: .82rem; color: var(--text-muted); text-decoration: none; cursor: pointer; transition: all var(--transition); border: none; background: none; width: 100%; text-align: left; font-family: var(--font-sans); }
+    .sidebar-link:hover { background: var(--surface-2); color: var(--brand-primary); }
+    .sidebar-link.active { background: var(--brand-light); color: var(--brand-primary); font-weight: 600; }
+    .sidebar-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
+    .lesson-main { padding: 2.5rem 3rem; min-width: 0; overflow-x: hidden; }
+    .breadcrumb { display: flex; align-items: center; gap: 6px; font-size: .78rem; color: var(--text-muted); margin-bottom: 2rem; flex-wrap: wrap; }
+    .breadcrumb a { color: var(--brand-primary); text-decoration: none; }
+    .lesson-header { background: linear-gradient(135deg, #14532D, #166534); border-radius: var(--radius-xl); padding: 2rem 2.5rem; margin-bottom: 2.5rem; color: #fff; }
+    .lesson-unit-tag { display: inline-block; background: rgba(255,255,255,.15); font-size: .72rem; font-weight: 700; padding: 3px 12px; border-radius: 999px; margin-bottom: .875rem; letter-spacing: .05em; }
+    .lesson-header h1 { font-size: 1.75rem; font-weight: 900; margin-bottom: .5rem; }
+    .lesson-header p { color: rgba(255,255,255,.75); font-size: .9rem; line-height: 1.7; }
+    .lesson-meta { display: flex; gap: 1.5rem; margin-top: 1.25rem; flex-wrap: wrap; }
+    .lesson-meta-item { font-size: .78rem; color: rgba(255,255,255,.65); display: flex; align-items: center; gap: 5px; }
+    .lesson-meta-item strong { color: #fff; }
+    .section-block { margin-bottom: 3rem; scroll-margin-top: 80px; }
+    .section-header { display: flex; align-items: center; gap: 10px; margin-bottom: 1.25rem; padding-bottom: .875rem; border-bottom: 2px solid var(--brand-light); }
+    .section-icon { width: 36px; height: 36px; border-radius: var(--radius); background: var(--brand-primary); display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; color: #fff; }
+    .section-title-text { font-size: 1.2rem; font-weight: 800; color: var(--heading); }
+    .section-subtitle { font-size: .78rem; color: var(--text-muted); margin-top: 2px; }
+    .content-box { background: #fff; border: 1px solid var(--border); border-radius: var(--radius-xl); padding: 1.75rem; margin-bottom: 1.25rem; }
+    .definition-box { background: #F0FDF4; border: 1.5px solid #86EFAC; border-left: 5px solid var(--brand-primary); border-radius: var(--radius-xl); padding: 1.25rem 1.5rem; margin-bottom: 1.25rem; }
+    .definition-box .def-label { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--brand-primary); margin-bottom: .4rem; }
+    .definition-box p { font-size: .9rem; color: var(--heading); line-height: 1.7; margin: 0; }
+    .note-box { background: #FFFBEB; border: 1px solid #FDE68A; border-left: 5px solid #F59E0B; border-radius: var(--radius-lg); padding: 1rem 1.25rem; margin-bottom: 1.25rem; }
+    .note-box .note-label { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: #92400E; margin-bottom: .4rem; }
+    .note-box p { font-size: .875rem; color: #78350F; line-height: 1.7; margin: 0; }
+    .key-points { list-style: none; padding: 0; margin: .5rem 0; }
+    .key-points li { display: flex; align-items: flex-start; gap: .6rem; padding: .4rem 0; font-size: .875rem; color: var(--text); line-height: 1.7; border-bottom: 1px dashed var(--border); }
+    .key-points li:last-child { border-bottom: none; }
+    .key-points li::before { content: '▸'; color: var(--brand-primary); font-weight: 900; flex-shrink: 0; margin-top: 1px; }
+    .visual-box { background: #F8FAFC; border: 1.5px solid #cbd5e1; border-radius: var(--radius-xl); padding: 1.5rem; margin-bottom: 1.25rem; text-align: center; }
+    .visual-box-title { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: #475569; margin-bottom: 1rem; }
+    .visual-diagram { display: flex; align-items: center; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+    .protein-card { background: #fff; border: 1.5px solid var(--border); border-radius: 12px; padding: 1rem; width: 170px; text-align: center; }
+    .protein-card-title { font-size: .9rem; font-weight: 800; color: #0369A1; margin-bottom: .5rem; }
+    .protein-card p { font-size: .78rem; color: var(--text-muted); line-height: 1.5; margin: 0; }
+    .example-box { background: #EFF6FF; border: 1.5px solid #BFDBFE; border-left: 5px solid #0369A1; border-radius: var(--radius-xl); padding: 1.25rem 1.5rem; margin-bottom: 1.25rem; }
+    .example-box .example-label { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: #0369A1; margin-bottom: .4rem; }
+    .example-box p { font-size: .875rem; color: #1e3a5f; line-height: 1.7; margin: 0 0 .5rem 0; }
+    .example-box p:last-child { margin-bottom: 0; }
+    .quiz-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius-xl); padding: 1.75rem; margin-bottom: 1rem; }
+    .quiz-num { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--brand-primary); margin-bottom: .5rem; }
+    .quiz-question { font-size: .95rem; font-weight: 700; color: var(--heading); margin-bottom: 1.25rem; line-height: 1.6; }
+    .quiz-options { display: flex; flex-direction: column; gap: .5rem; }
+    .quiz-option { display: flex; align-items: center; gap: .75rem; padding: .75rem 1rem; border: 1.5px solid var(--border); border-radius: var(--radius); cursor: pointer; transition: all var(--transition); font-size: .875rem; color: var(--text); }
+    .quiz-option:hover { border-color: var(--brand-accent); background: #F0FDF4; }
+    .quiz-option.correct { border-color: #16A34A; background: #F0FDF4; color: #166534; }
+    .quiz-option.wrong { border-color: #DC2626; background: #FEF2F2; color: #991B1B; }
+    .quiz-option.disabled { cursor: not-allowed; pointer-events: none; }
+    .option-letter { width: 28px; height: 28px; border-radius: 50%; background: var(--surface-2); color: var(--text-muted); display: flex; align-items: center; justify-content: center; font-size: .78rem; font-weight: 700; flex-shrink: 0; }
+    .quiz-option.correct .option-letter { background: #16A34A; color: #fff; }
+    .quiz-option.wrong .option-letter { background: #DC2626; color: #fff; }
+    .quiz-feedback { margin-top: .875rem; padding: .75rem 1rem; border-radius: var(--radius); font-size: .82rem; line-height: 1.6; display: none; }
+    .quiz-feedback.show { display: block; }
+    .quiz-feedback.correct { background: #F0FDF4; border: 1px solid #BBF7D0; color: #166534; }
+    .quiz-feedback.wrong { background: #FEF2F2; border: 1px solid #FECACA; color: #991B1B; }
+    .quiz-score-bar { background: #fff; border: 1.5px solid var(--brand-accent); border-radius: var(--radius-xl); padding: 1.5rem; text-align: center; margin-top: 1.5rem; display: none; }
+    .quiz-score-bar.show { display: block; }
+    .score-num { font-size: 2.5rem; font-weight: 900; color: var(--brand-primary); }
+    .score-label { font-size: .875rem; color: var(--text-muted); margin-top: .25rem; }
+    .resource-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius-xl); padding: 1.25rem 1.5rem; display: flex; align-items: center; gap: 1rem; text-decoration: none; color: inherit; transition: all var(--transition); margin-bottom: .875rem; }
+    .resource-card:hover { border-color: #FF0000; box-shadow: 0 4px 12px rgba(255,0,0,.08); transform: translateX(4px); }
+    .resource-yt-icon { width: 44px; height: 44px; border-radius: var(--radius); background: #FF0000; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #fff; font-size: 1.2rem; }
+    .resource-title { font-size: .9rem; font-weight: 700; color: var(--heading); }
+    .resource-channel { font-size: .75rem; color: var(--text-muted); margin-top: 2px; }
+    .resource-arrow { margin-left: auto; color: var(--text-muted); font-size: 1.1rem; flex-shrink: 0; }
+    .lesson-nav { display: flex; justify-content: space-between; align-items: center; padding-top: 2rem; margin-top: 2rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+    @media (max-width: 768px) {
+      .lesson-layout { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+      .lesson-main { padding: 1.5rem 1rem; }
+      .lesson-header { padding: 1.5rem; }
+      .lesson-header h1 { font-size: 1.4rem; }
+      .section-title-text { font-size: 1.1rem; }
+      .content-box { padding: 1.25rem; }
+      .definition-box { padding: 1rem; }
+      .lesson-nav { flex-direction: column; align-items: stretch; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="fsh-nav">
+  <a href="../../../../../../index.html" class="fsh-logo">
+    <div class="fsh-logo-icon"><svg viewBox="0 0 24 24" stroke="#fff" fill="none" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+    <div class="fsh-logo-text"><span class="fsh-logo-name">Freelance Skills Hub</span><span class="fsh-logo-tag">Grade 11 - Biology</span></div>
+  </a>
+  <div class="fsh-nav-actions">
+    <a href="../index.html" class="btn btn-ghost btn-sm">← Unit 4</a>
+    <a href="../../../../../../dashboard.html" class="btn btn-primary btn-sm">Dashboard</a>
+  </div>
+</nav>
+
+<div class="lesson-layout">
+  <aside class="sidebar">
+    <div class="sidebar-title">Unit 4 · Lesson 3</div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">In this lesson</div>
+      <button class="sidebar-link active" onclick="scrollToId('intro')"><div class="sidebar-dot"></div> Introduction</button>
+      <button class="sidebar-link" onclick="scrollToId('transcription')"><div class="sidebar-dot"></div> Transcription</button>
+      <button class="sidebar-link" onclick="scrollToId('translation')"><div class="sidebar-dot"></div> Translation</button>
+      <button class="sidebar-link" onclick="scrollToId('code')"><div class="sidebar-dot"></div> The Genetic Code</button>
+      <button class="sidebar-link" onclick="scrollToId('quiz')"><div class="sidebar-dot"></div> Quiz (3 Questions)</button>
+      <button class="sidebar-link" onclick="scrollToId('resources')"><div class="sidebar-dot"></div> Online Resources</button>
+      <button class="sidebar-link" onclick="scrollToId('summary')"><div class="sidebar-dot"></div> Summary</button>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Unit 4 Lessons</div>
+      <a href="lesson-4-1.html" class="sidebar-link"><div class="sidebar-dot"></div> L1: DNA and RNA</a>
+      <a href="lesson-4-2.html" class="sidebar-link"><div class="sidebar-dot"></div> L2: Cell Division</a>
+      <a href="lesson-4-3.html" class="sidebar-link active"><div class="sidebar-dot"></div> L3: Protein Synthesis</a>
+      <a href="lesson-4-4.html" class="sidebar-link"><div class="sidebar-dot"></div> L4: Mendelian Inheritance</a>
+      <a href="lesson-4-5.html" class="sidebar-link"><div class="sidebar-dot"></div> L5: Genetic Disorders</a>
+    </div>
+  </aside>
+
+  <main class="lesson-main">
+    <div class="breadcrumb">
+      <a href="../../../../../../index.html">Home</a> ›
+      <a href="../../../../../../index.html">Grade 11</a> ›
+      <a href="../../../../../../index.html">Natural Science</a> ›
+      <a href="../index.html">Biology</a> ›
+      <a href="index.html">Unit 4</a> ›
+      Lesson 4.3
+    </div>
+
+    <div class="lesson-header">
+      <div class="lesson-unit-tag">Unit 4 · Genetics · MoE Textbook §4.3</div>
+      <h1>Protein Synthesis</h1>
+      <p>How cells use genetic information to build proteins — transcription, translation, and the genetic code.</p>
+      <div class="lesson-meta">
+        <div class="lesson-meta-item">📖 <strong>Reading:</strong> ~20 min</div>
+        <div class="lesson-meta-item">🎯 <strong>Quiz:</strong> 3 questions</div>
+      </div>
+    </div>
+
+    <div class="section-block" id="intro">
+      <div class="section-header"><div class="section-icon">🎯</div>
+        <div><div class="section-title-text">Introduction</div><div class="section-subtitle">From gene to protein</div></div>
+      </div>
+      <div class="content-box">
+        <div class="definition-box">
+          <div class="def-label">📌 Protein Synthesis</div>
+          <p>Protein synthesis is the process by which cells use the genetic information in DNA to produce proteins. It occurs in two main stages: transcription (DNA → mRNA) and translation (mRNA → protein).</p>
+        </div>
+        <p style="font-size:.95rem;line-height:1.8;color:var(--text)">
+          Proteins are essential for almost every function in living organisms — they are enzymes, structural components, hormones, antibodies, and much more. Protein synthesis is the process that translates the genetic code into these functional molecules.
+        </p>
+      </div>
+    </div>
+
+    <div class="section-block" id="transcription">
+      <div class="section-header"><div class="section-icon">📜</div>
+        <div><div class="section-title-text">Transcription</div><div class="section-subtitle">DNA → mRNA</div></div>
+      </div>
+      <div class="content-box">
+        <div class="visual-box">
+          <div class="visual-box-title">Visual: Transcription Process</div>
+          <div class="visual-diagram">
+            <div class="protein-card">
+              <div class="protein-card-title">DNA Template</div>
+              <p>The gene sequence is used as a template.</p>
+            </div>
+            <div class="protein-card">
+              <div class="protein-card-title">RNA Polymerase</div>
+              <p>The enzyme that synthesizes mRNA.</p>
+            </div>
+            <div class="protein-card">
+              <div class="protein-card-title">mRNA</div>
+              <p>The messenger RNA transcript.</p>
+            </div>
+            <div class="protein-card">
+              <div class="protein-card-title">Nucleus</div>
+              <p>Transcription occurs in the nucleus.</p>
+            </div>
+          </div>
+        </div>
+        <ul class="key-points">
+          <li><strong>Location:</strong> Transcription occurs in the nucleus of eukaryotic cells.</li>
+          <li><strong>RNA polymerase:</strong> The enzyme that reads the DNA template and builds the mRNA strand.</li>
+          <li><strong>Base pairing:</strong> RNA polymerase uses complementary base pairing — A pairs with U (uracil), T pairs with A, C pairs with G, and G pairs with C.</li>
+          <li><strong>mRNA:</strong> The resulting messenger RNA carries the genetic message from the nucleus to the ribosome.</li>
+          <li><strong>Direction:</strong> mRNA is synthesized in the 5' to 3' direction.</li>
+        </ul>
+        <div class="example-box">
+          <div class="example-label">🔍 Deep Explanation</div>
+          <p>Transcription is like copying a page from a reference book. DNA is the permanent reference — it stays in the nucleus. The mRNA is the copy that can travel to the ribosome, where protein synthesis occurs. This separation protects the DNA from damage and allows multiple copies of mRNA to be made from a single gene.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-block" id="translation">
+      <div class="section-header"><div class="section-icon">🔬</div>
+        <div><div class="section-title-text">Translation</div><div class="section-subtitle">mRNA → protein</div></div>
+      </div>
+      <div class="content-box">
+        <div class="visual-box">
+          <div class="visual-box-title">Visual: Translation Process</div>
+          <div class="visual-diagram">
+            <div class="protein-card">
+              <div class="protein-card-title">Ribosome</div>
+              <p>The site of translation — binds mRNA and tRNA.</p>
+            </div>
+            <div class="protein-card">
+              <div class="protein-card-title">tRNA</div>
+              <p>Brings amino acids to the ribosome.</p>
+            </div>
+            <div class="protein-card">
+              <div class="protein-card-title">Codon</div>
+              <p>Three mRNA bases that specify an amino acid.</p>
+            </div>
+            <div class="protein-card">
+              <div class="protein-card-title">Polypeptide</div>
+              <p>The growing chain of amino acids.</p>
+            </div>
+          </div>
+        </div>
+        <ul class="key-points">
+          <li><strong>Location:</strong> Translation occurs at the ribosome in the cytoplasm.</li>
+          <li><strong>Ribosome:</strong> The site of protein synthesis — it binds mRNA and tRNA and catalyzes peptide bond formation.</li>
+          <li><strong>tRNA:</strong> Transfer RNA — each tRNA has an anticodon that pairs with a codon on mRNA and carries a specific amino acid.</li>
+          <li><strong>Codon:</strong> A sequence of three mRNA bases that specifies one amino acid.</li>
+          <li><strong>Polypeptide chain:</strong> The growing chain of amino acids that will fold into a functional protein.</li>
+        </ul>
+        <div class="note-box">
+          <div class="note-label">📝 Deep Insight</div>
+          <p>Translation is a highly coordinated process. The ribosome moves along the mRNA, reading each codon and recruiting the matching tRNA. Each tRNA carries a specific amino acid. As the ribosome moves, it forms peptide bonds between adjacent amino acids, building a polypeptide chain. When a stop codon is reached, translation ends, and the protein is released to fold into its final 3D shape.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-block" id="code">
+      <div class="section-header"><div class="section-icon">🔢</div>
+        <div><div class="section-title-text">The Genetic Code</div><div class="section-subtitle">How codons specify amino acids</div></div>
+      </div>
+      <div class="content-box">
+        <div class="visual-box">
+          <div class="visual-box-title">Visual: The Genetic Code</div>
+          <div class="visual-diagram">
+            <div class="protein-card">
+              <div class="protein-card-title">Triplet Code</div>
+              <p>Each codon is 3 bases — 64 possible codons.</p>
+            </div>
+            <div class="protein-card">
+              <div class="protein-card-title">20 Amino Acids</div>
+              <p>64 codons specify 20 amino acids + stop signals.</p>
+            </div>
+            <div class="protein-card">
+              <div class="protein-card-title">Redundancy</div>
+              <p>Multiple codons can specify the same amino acid.</p>
+            </div>
+            <div class="protein-card">
+              <div class="protein-card-title">Start/Stop</div>
+              <p>AUG is the start codon; UAA, UAG, UGA are stop codons.</p>
+            </div>
+          </div>
+        </div>
+        <ul class="key-points">
+          <li><strong>Triplet code:</strong> Each amino acid is specified by a sequence of three mRNA bases (a codon).</li>
+          <li><strong>64 codons:</strong> There are 64 possible codons — 61 specify amino acids and 3 are stop codons.</li>
+          <li><strong>Redundancy:</strong> Multiple codons can specify the same amino acid (e.g., 6 codons specify leucine).</li>
+          <li><strong>Start codon:</strong> AUG — signals the start of translation and codes for methionine.</li>
+          <li><strong>Stop codons:</strong> UAA, UAG, and UGA — signal the end of translation.</li>
+        </ul>
+        <div class="example-box">
+          <div class="example-label">🔍 Deep Explanation</div>
+          <p>The genetic code is nearly universal — the same codons specify the same amino acids in almost all organisms, from bacteria to humans. This universality is powerful evidence for common ancestry. It also means that genes from one organism can often be expressed in another — a key principle of genetic engineering.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-block" id="quiz">
+      <div class="section-header"><div class="section-icon">📝</div>
+        <div><div class="section-title-text">Lesson Quiz</div><div class="section-subtitle">Test your understanding - 3 questions</div></div>
+      </div>
+      <div class="quiz-card">
+        <div class="quiz-num">Question 1</div>
+        <div class="quiz-question">Where does transcription occur in eukaryotic cells?</div>
+        <div class="quiz-options">
+          <div class="quiz-option" onclick="quizAnswer(this, 'A', 1)"><div class="option-letter">A</div> In the cytoplasm</div>
+          <div class="quiz-option" onclick="quizAnswer(this, 'B', 1)"><div class="option-letter">B</div> In the nucleus</div>
+          <div class="quiz-option" onclick="quizAnswer(this, 'C', 1)"><div class="option-letter">C</div> At the ribosome</div>
+        </div>
+        <div class="quiz-feedback" id="qfb1"></div>
+      </div>
+
+      <div class="quiz-card">
+        <div class="quiz-num">Question 2</div>
+        <div class="quiz-question">What is a codon?</div>
+        <div class="quiz-options">
+          <div class="quiz-option" onclick="quizAnswer(this, 'A', 2)"><div class="option-letter">A</div> A sequence of three mRNA bases that specifies an amino acid</div>
+          <div class="quiz-option" onclick="quizAnswer(this, 'B', 2)"><div class="option-letter">B</div> A type of RNA that carries amino acids</div>
+          <div class="quiz-option" onclick="quizAnswer(this, 'C', 2)"><div class="option-letter">C</div> The enzyme that synthesizes mRNA</div>
+        </div>
+        <div class="quiz-feedback" id="qfb2"></div>
+      </div>
+
+      <div class="quiz-card">
+        <div class="quiz-num">Question 3</div>
+        <div class="quiz-question">What is the start codon?</div>
+        <div class="quiz-options">
+          <div class="quiz-option" onclick="quizAnswer(this, 'A', 3)"><div class="option-letter">A</div> UAA</div>
+          <div class="quiz-option" onclick="quizAnswer(this, 'B', 3)"><div class="option-letter">B</div> AUG</div>
+          <div class="quiz-option" onclick="quizAnswer(this, 'C', 3)"><div class="option-letter">C</div> UGA</div>
+        </div>
+        <div class="quiz-feedback" id="qfb3"></div>
+      </div>
+
+      <div class="quiz-score-bar" id="quiz-score">
+        <div class="score-num" id="score-num">0 / 3</div>
+        <div class="score-label" id="score-label">Complete all 3 questions to see your score.</div>
+      </div>
+    </div>
+
+    <div class="section-block" id="resources">
+      <div class="section-header"><div class="section-icon">🎥</div>
+        <div><div class="section-title-text">Online Resources</div><div class="section-subtitle">Curated videos for deeper understanding</div></div>
+      </div>
+      <a href="https://www.youtube.com/results?search_query=transcription+translation+protein+synthesis" target="_blank" rel="noopener" class="resource-card">
+        <div class="resource-yt-icon">▶</div>
+        <div><div class="resource-title">Transcription and Translation Explained</div><div class="resource-channel">YouTube Search</div></div>
+        <span class="resource-arrow">→</span>
+      </a>
+      <a href="https://www.youtube.com/results?search_query=genetic+code+codons+amino+acids" target="_blank" rel="noopener" class="resource-card">
+        <div class="resource-yt-icon">▶</div>
+        <div><div class="resource-title">The Genetic Code Explained</div><div class="resource-channel">YouTube Search</div></div>
+        <span class="resource-arrow">→</span>
+      </a>
+    </div>
+
+    <div class="section-block" id="summary">
+      <div class="section-header"><div class="section-icon">✅</div>
+        <div><div class="section-title-text">Summary</div><div class="section-subtitle">Key takeaways</div></div>
+      </div>
+      <div class="content-box">
+        <ul class="key-points">
+          <li>Transcription converts DNA into mRNA in the nucleus.</li>
+          <li>Translation converts mRNA into protein at the ribosome.</li>
+          <li>The genetic code uses triplets of mRNA bases (codons) to specify amino acids.</li>
+          <li>AUG is the start codon; UAA, UAG, and UGA are stop codons.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="lesson-nav">
+      <a href="lesson-4-2.html" class="btn btn-outline">← Lesson 4.2</a>
+      <a href="lesson-4-4.html" class="btn btn-primary">Next: Lesson 4.4 →</a>
+    </div>
+  </main>
+</div>
+
+<script>
+  fetch('/api/auth/me',{credentials:'include'})
+    .then(r=>r.json()).then(d=>{if(!d.user)location.href='/login.html?reason=login_required';}).catch(()=>{});
+  const correct = {1:'B', 2:'A', 3:'B'};
+  const feedback = {
+    1:{correct:'✓ Correct! Transcription occurs in the nucleus.',wrong:'✗ Wrong. Transcription occurs in the nucleus.'},
+    2:{correct:'✓ Correct! A codon is a sequence of three mRNA bases that specifies an amino acid.',wrong:'✗ Wrong. A codon is three mRNA bases.'},
+    3:{correct:'✓ Correct! AUG is the start codon.',wrong:'✗ Wrong. AUG is the start codon.'}
+  };
+  const answers = {}; let answered = 0;
+  function quizAnswer(el, choice, qNum){
+    if(answers[qNum]) return; answers[qNum] = choice; answered++;
+    const opts = el.parentElement.querySelectorAll('.quiz-option');
+    const correct_letter = correct[qNum]; const letters = ['A','B','C','D'];
+    opts.forEach((o,i)=>{ o.classList.add('disabled'); if(letters[i] === correct_letter) o.classList.add('correct'); else if(letters[i] === choice && choice !== correct_letter) o.classList.add('wrong'); });
+    const fb = document.getElementById('qfb'+qNum); const ok = choice === correct_letter;
+    fb.textContent = ok ? feedback[qNum].correct : feedback[qNum].wrong;
+    fb.className = 'quiz-feedback show ' + (ok ? 'correct' : 'wrong');
+    if(answered === 3){ const score = Object.keys(answers).filter(q => answers[q] === correct[q]).length; const bar = document.getElementById('quiz-score'); bar.classList.add('show'); document.getElementById('score-num').textContent = score + ' / 3'; document.getElementById('score-label').textContent = score === 3 ? '🎉 Perfect!' : '👍 Good - review the lesson notes.'; }
+  }
+  function scrollToId(id){ document.getElementById(id).scrollIntoView({behavior:'smooth', block:'start'}); }
+</script>
+</body>
+</html>
