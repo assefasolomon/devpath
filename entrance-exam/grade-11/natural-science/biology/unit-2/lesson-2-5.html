@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lesson 2.5: Animal Behavior | Grade 11 Biology</title>
+  <title>Lesson 2.5: Homeostasis | Grade 11 Biology</title>
   <link rel="stylesheet" href="../../../../../../css/brand.css">
   <link rel="stylesheet" href="/css/lesson-responsive.css">
   <style>
@@ -46,9 +46,9 @@
     .visual-box { background: #F8FAFC; border: 1.5px solid #cbd5e1; border-radius: var(--radius-xl); padding: 1.5rem; margin-bottom: 1.25rem; text-align: center; }
     .visual-box-title { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: #475569; margin-bottom: 1rem; }
     .visual-diagram { display: flex; align-items: center; justify-content: center; gap: 1rem; flex-wrap: wrap; }
-    .behavior-card { background: #fff; border: 1.5px solid var(--border); border-radius: 12px; padding: 1rem; width: 170px; text-align: center; }
-    .behavior-card-title { font-size: .9rem; font-weight: 800; color: #0369A1; margin-bottom: .5rem; }
-    .behavior-card p { font-size: .78rem; color: var(--text-muted); line-height: 1.5; margin: 0; }
+    .homeo-card { background: #fff; border: 1.5px solid var(--border); border-radius: 12px; padding: 1rem; width: 170px; text-align: center; }
+    .homeo-card-title { font-size: .9rem; font-weight: 800; color: #0369A1; margin-bottom: .5rem; }
+    .homeo-card p { font-size: .78rem; color: var(--text-muted); line-height: 1.5; margin: 0; }
     .example-box { background: #EFF6FF; border: 1.5px solid #BFDBFE; border-left: 5px solid #0369A1; border-radius: var(--radius-xl); padding: 1.25rem 1.5rem; margin-bottom: 1.25rem; }
     .example-box .example-label { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: #0369A1; margin-bottom: .4rem; }
     .example-box p { font-size: .875rem; color: #1e3a5f; line-height: 1.7; margin: 0 0 .5rem 0; }
@@ -112,8 +112,9 @@
     <div class="sidebar-section">
       <div class="sidebar-section-title">In this lesson</div>
       <button class="sidebar-link active" onclick="scrollToId('intro')"><div class="sidebar-dot"></div> Introduction</button>
-      <button class="sidebar-link" onclick="scrollToId('types')"><div class="sidebar-dot"></div> Types of Animal Behavior</button>
-      <button class="sidebar-link" onclick="scrollToId('patterns')"><div class="sidebar-dot"></div> Patterns of Behavior</button>
+      <button class="sidebar-link" onclick="scrollToId('temperature')"><div class="sidebar-dot"></div> Temperature Regulation</button>
+      <button class="sidebar-link" onclick="scrollToId('osmoregulation')"><div class="sidebar-dot"></div> Osmoregulation</button>
+      <button class="sidebar-link" onclick="scrollToId('feedback')"><div class="sidebar-dot"></div> Feedback Loops</button>
       <button class="sidebar-link" onclick="scrollToId('quiz')"><div class="sidebar-dot"></div> Quiz (3 Questions)</button>
       <button class="sidebar-link" onclick="scrollToId('resources')"><div class="sidebar-dot"></div> Online Resources</button>
       <button class="sidebar-link" onclick="scrollToId('summary')"><div class="sidebar-dot"></div> Summary</button>
@@ -121,12 +122,10 @@
     <div class="sidebar-section">
       <div class="sidebar-section-title">Unit 2 Lessons</div>
       <a href="lesson-2-1.html" class="sidebar-link"><div class="sidebar-dot"></div> L1: Characteristics of Animals</a>
-      <a href="lesson-2-2.html" class="sidebar-link"><div class="sidebar-dot"></div> L2: Invertebrates & Vertebrates</a>
-      <a href="lesson-2-3.html" class="sidebar-link"><div class="sidebar-dot"></div> L3: Reproduction in Animals</a>
-      <a href="lesson-2-4.html" class="sidebar-link"><div class="sidebar-dot"></div> L4: Economic Importance of Insects</a>
-      <a href="lesson-2-5.html" class="sidebar-link active"><div class="sidebar-dot"></div> L5: Animal Behavior</a>
-      <a href="lesson-2-6.html" class="sidebar-link"><div class="sidebar-dot"></div> L6: Homeostasis in Animals</a>
-      <a href="lesson-2-7.html" class="sidebar-link"><div class="sidebar-dot"></div> L7: Renowned Zoologists in Ethiopia</a>
+      <a href="lesson-2-2.html" class="sidebar-link"><div class="sidebar-dot"></div> L2: Reproduction in Animals</a>
+      <a href="lesson-2-3.html" class="sidebar-link"><div class="sidebar-dot"></div> L3: Economic Importance</a>
+      <a href="lesson-2-4.html" class="sidebar-link"><div class="sidebar-dot"></div> L4: Animal Behavior</a>
+      <a href="lesson-2-5.html" class="sidebar-link active"><div class="sidebar-dot"></div> L5: Homeostasis</a>
     </div>
   </aside>
 
@@ -142,8 +141,8 @@
 
     <div class="lesson-header">
       <div class="lesson-unit-tag">Unit 2 · Animals · MoE Textbook §2.5</div>
-      <h1>Animal Behavior</h1>
-      <p>How animals act and interact — types and patterns of animal behavior.</p>
+      <h1>Homeostasis</h1>
+      <p>How animals maintain a stable internal environment — temperature regulation, osmoregulation, and feedback loops.</p>
       <div class="lesson-meta">
         <div class="lesson-meta-item">📖 <strong>Reading:</strong> ~20 min</div>
         <div class="lesson-meta-item">🎯 <strong>Quiz:</strong> 3 questions</div>
@@ -152,72 +151,113 @@
 
     <div class="section-block" id="intro">
       <div class="section-header"><div class="section-icon">🎯</div>
-        <div><div class="section-title-text">Introduction</div><div class="section-subtitle">What is animal behavior?</div></div>
+        <div><div class="section-title-text">Introduction</div><div class="section-subtitle">What is homeostasis?</div></div>
       </div>
       <div class="content-box">
         <div class="definition-box">
-          <div class="def-label">📌 Animal Behavior</div>
-          <p>Animal behavior is the way animals respond to their environment. It includes actions such as finding food, avoiding predators, mating, and caring for young. Behavior can be innate (instinctive) or learned.</p>
+          <div class="def-label">📌 Homeostasis</div>
+          <p>Homeostasis is the process by which animals maintain a stable internal environment despite changes in the external environment. It keeps conditions such as body temperature, water balance, and blood sugar within narrow limits necessary for life.</p>
         </div>
         <p style="font-size:.95rem;line-height:1.8;color:var(--text)">
-          Studying animal behavior helps us understand how animals survive, adapt, and interact with each other and their environment.
+          Cells can only function properly when the internal environment is stable. If body temperature rises too high or water balance is disrupted, enzymes stop working and cells can die. Homeostasis is therefore essential for survival.
         </p>
       </div>
     </div>
 
-    <div class="section-block" id="types">
-      <div class="section-header"><div class="section-icon">🧠</div>
-        <div><div class="section-title-text">Types of Animal Behavior</div><div class="section-subtitle">Innate vs learned</div></div>
+    <div class="section-block" id="temperature">
+      <div class="section-header"><div class="section-icon">🌡️</div>
+        <div><div class="section-title-text">Temperature Regulation</div><div class="section-subtitle">Keeping the body at the right temperature</div></div>
       </div>
       <div class="content-box">
-        <ul class="key-points">
-          <li><strong>Innate behavior:</strong> Genetically programmed, present from birth. Examples: reflexes, instincts (e.g., birds building nests, spiders spinning webs).</li>
-          <li><strong>Learned behavior:</strong> Acquired through experience. Examples: conditioning, habituation, imprinting.</li>
-          <li><strong>Social behavior:</strong> Interactions between individuals of the same species (e.g., cooperation, competition, communication).</li>
-          <li><strong>Communication:</strong> Sending and receiving signals (visual, auditory, chemical).</li>
-          <li><strong>Territoriality:</strong> Defending a territory from others.</li>
-          <li><strong>Migration:</strong> Seasonal movement from one region to another.</li>
-          <li><strong>Courtship and mating:</strong> Behaviors that attract mates.</li>
-        </ul>
         <div class="visual-box">
-          <div class="visual-box-title">Visual: Types of Animal Behavior</div>
+          <div class="visual-box-title">Visual: Temperature Regulation Strategies</div>
           <div class="visual-diagram">
-            <div class="behavior-card">
-              <div class="behavior-card-title">Innate</div>
-              <p>Instinctive, present from birth.</p>
+            <div class="homeo-card">
+              <div class="homeo-card-title">Endotherms</div>
+              <p>Generate their own heat internally (e.g., mammals, birds).</p>
             </div>
-            <div class="behavior-card">
-              <div class="behavior-card-title">Learned</div>
-              <p>Acquired through experience.</p>
+            <div class="homeo-card">
+              <div class="homeo-card-title">Ectotherms</div>
+              <p>Rely on external heat sources (e.g., reptiles, fish).</p>
             </div>
-            <div class="behavior-card">
-              <div class="behavior-card-title">Social</div>
-              <p>Interactions between individuals.</p>
+            <div class="homeo-card">
+              <div class="homeo-card-title">Sweating</div>
+              <p>Evaporative cooling to lower body temperature.</p>
             </div>
-            <div class="behavior-card">
-              <div class="behavior-card-title">Migration</div>
-              <p>Seasonal movement.</p>
+            <div class="homeo-card">
+              <div class="homeo-card-title">Shivering</div>
+              <p>Muscle contractions generate heat when cold.</p>
             </div>
           </div>
+        </div>
+        <ul class="key-points">
+          <li><strong>Endotherms:</strong> Animals that generate their own body heat internally — mammals and birds. They maintain a constant body temperature regardless of the environment.</li>
+          <li><strong>Ectotherms:</strong> Animals that rely on external heat sources — reptiles, amphibians, and most fish. Their body temperature changes with the environment.</li>
+          <li><strong>Cooling mechanisms:</strong> Sweating, panting, vasodilation (widening blood vessels near the skin), and seeking shade.</li>
+          <li><strong>Warming mechanisms:</strong> Shivering, vasoconstriction (narrowing blood vessels), and insulation (fur, feathers, fat).</li>
+        </ul>
+        <div class="example-box">
+          <div class="example-label">🔍 Deep Explanation</div>
+          <p>Endotherms use a lot of energy to maintain their body temperature, but this allows them to stay active in cold conditions. Ectotherms use less energy but become sluggish in cold weather. Each strategy is adapted to the animal's environment and lifestyle — for example, desert animals have evolved special cooling mechanisms to survive extreme heat.</p>
         </div>
       </div>
     </div>
 
-    <div class="section-block" id="patterns">
-      <div class="section-header"><div class="section-icon">🔄</div>
-        <div><div class="section-title-text">Patterns of Behavior</div><div class="section-subtitle">How behaviors are organized</div></div>
+    <div class="section-block" id="osmoregulation">
+      <div class="section-header"><div class="section-icon">💧</div>
+        <div><div class="section-title-text">Osmoregulation</div><div class="section-subtitle">Maintaining water and salt balance</div></div>
       </div>
       <div class="content-box">
         <ul class="key-points">
-          <li><strong>Fixed action pattern:</strong> A sequence of behaviors that, once started, is carried to completion. Example: a goose retrieving an egg.</li>
-          <li><strong>Habituation:</strong> Learning to ignore a repeated stimulus. Example: birds ignoring a scarecrow.</li>
-          <li><strong>Conditioning:</strong> Learning to associate a stimulus with a response. Example: Pavlov's dogs.</li>
-          <li><strong>Imprinting:</strong> Learning that occurs during a critical period, usually in young animals. Example: ducklings following their mother.</li>
-          <li><strong>Insight learning:</strong> Solving a problem through reasoning. Example: chimpanzees using tools.</li>
+          <li><strong>Osmoregulation:</strong> The process of maintaining the balance of water and dissolved salts in the body.</li>
+          <li><strong>Kidneys:</strong> The main organs of osmoregulation in vertebrates — they filter blood, remove wastes, and regulate water and salt balance.</li>
+          <li><strong>Freshwater animals:</strong> Gain water by osmosis; they excrete large amounts of dilute urine and absorb salts through gills or skin.</li>
+          <li><strong>Saltwater animals:</strong> Lose water by osmosis; they drink seawater and excrete excess salts through gills or special glands.</li>
+          <li><strong>Terrestrial animals:</strong> Conserve water through specialized kidneys, and some have water-conserving adaptations (e.g., concentrated urine).</li>
+        </ul>
+        <div class="note-box">
+          <div class="note-label">📝 Deep Insight</div>
+          <p>Water balance is a constant challenge for animals. A freshwater fish constantly gains water because its body is saltier than the surrounding water. A saltwater fish constantly loses water because its body is less salty than seawater. Each has evolved different strategies — and the kidneys are central to these adaptations.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-block" id="feedback">
+      <div class="section-header"><div class="section-icon">🔄</div>
+        <div><div class="section-title-text">Feedback Loops</div><div class="section-subtitle">How the body regulates itself</div></div>
+      </div>
+      <div class="content-box">
+        <div class="visual-box">
+          <div class="visual-box-title">Visual: Negative Feedback Loop</div>
+          <div class="visual-diagram">
+            <div class="homeo-card">
+              <div class="homeo-card-title">Stimulus</div>
+              <p>A change in the internal environment (e.g., rising temperature).</p>
+            </div>
+            <div class="homeo-card">
+              <div class="homeo-card-title">Sensor</div>
+              <p>Detects the change (e.g., nerve cells in the skin).</p>
+            </div>
+            <div class="homeo-card">
+              <div class="homeo-card-title">Control Center</div>
+              <p>Processes the signal (e.g., the brain).</p>
+            </div>
+            <div class="homeo-card">
+              <div class="homeo-card-title">Response</div>
+              <p>Counteracts the change (e.g., sweating to cool down).</p>
+            </div>
+          </div>
+        </div>
+        <ul class="key-points">
+          <li><strong>Negative feedback:</strong> The response reverses the original change — this is the most common form of homeostatic control (e.g., sweating lowers body temperature).</li>
+          <li><strong>Positive feedback:</strong> The response amplifies the original change — less common, used in specific processes like childbirth.</li>
+          <li><strong>Sensor:</strong> Detects changes in the internal environment.</li>
+          <li><strong>Control center:</strong> Processes information and sends signals (often the brain).</li>
+          <li><strong>Effector:</strong> Carries out the response (e.g., muscles, glands).</li>
         </ul>
         <div class="example-box">
           <div class="example-label">🔍 Deep Explanation</div>
-          <p>Why do animals behave the way they do? Behavior is shaped by evolution — behaviors that help an animal survive and reproduce are passed on to future generations. Innate behaviors are "hard-wired" in the genes, while learned behaviors allow animals to adapt to changing environments. Both types contribute to an animal's survival.</p>
+          <p>Negative feedback is like a thermostat in a house. When the temperature rises above the set point, the thermostat triggers cooling. When it drops below, it triggers heating. The body works the same way: when body temperature rises, sensors detect the change, the brain triggers sweating and vasodilation, and temperature returns to normal. This self-correcting mechanism keeps the internal environment stable.</p>
         </div>
       </div>
     </div>
@@ -228,33 +268,33 @@
       </div>
       <div class="quiz-card">
         <div class="quiz-num">Question 1</div>
-        <div class="quiz-question">What is innate behavior?</div>
+        <div class="quiz-question">What is homeostasis?</div>
         <div class="quiz-options">
-          <div class="quiz-option" onclick="quizAnswer(this, 'A', 1)"><div class="option-letter">A</div> Behavior learned through experience</div>
-          <div class="quiz-option" onclick="quizAnswer(this, 'B', 1)"><div class="option-letter">B</div> Behavior that is genetically programmed and present from birth</div>
-          <div class="quiz-option" onclick="quizAnswer(this, 'C', 1)"><div class="option-letter">C</div> Behavior that is only seen in humans</div>
+          <div class="quiz-option" onclick="quizAnswer(this, 'A', 1)"><div class="option-letter">A</div> The process of maintaining a stable internal environment</div>
+          <div class="quiz-option" onclick="quizAnswer(this, 'B', 1)"><div class="option-letter">B</div> The process of reproduction</div>
+          <div class="quiz-option" onclick="quizAnswer(this, 'C', 1)"><div class="option-letter">C</div> The process of digestion</div>
         </div>
         <div class="quiz-feedback" id="qfb1"></div>
       </div>
 
       <div class="quiz-card">
         <div class="quiz-num">Question 2</div>
-        <div class="quiz-question">What is migration?</div>
+        <div class="quiz-question">Which animals are endotherms?</div>
         <div class="quiz-options">
-          <div class="quiz-option" onclick="quizAnswer(this, 'A', 2)"><div class="option-letter">A</div> Seasonal movement from one region to another</div>
-          <div class="quiz-option" onclick="quizAnswer(this, 'B', 2)"><div class="option-letter">B</div> Defending a territory</div>
-          <div class="quiz-option" onclick="quizAnswer(this, 'C', 2)"><div class="option-letter">C</div> Attracting a mate</div>
+          <div class="quiz-option" onclick="quizAnswer(this, 'A', 2)"><div class="option-letter">A</div> Reptiles and fish</div>
+          <div class="quiz-option" onclick="quizAnswer(this, 'B', 2)"><div class="option-letter">B</div> Mammals and birds</div>
+          <div class="quiz-option" onclick="quizAnswer(this, 'C', 2)"><div class="option-letter">C</div> Amphibians and insects</div>
         </div>
         <div class="quiz-feedback" id="qfb2"></div>
       </div>
 
       <div class="quiz-card">
         <div class="quiz-num">Question 3</div>
-        <div class="quiz-question">What is imprinting?</div>
+        <div class="quiz-question">What is negative feedback in homeostasis?</div>
         <div class="quiz-options">
-          <div class="quiz-option" onclick="quizAnswer(this, 'A', 3)"><div class="option-letter">A</div> Learning that occurs during a critical period in young animals</div>
-          <div class="quiz-option" onclick="quizAnswer(this, 'B', 3)"><div class="option-letter">B</div> Learning to ignore a repeated stimulus</div>
-          <div class="quiz-option" onclick="quizAnswer(this, 'C', 3)"><div class="option-letter">C</div> Solving a problem through reasoning</div>
+          <div class="quiz-option" onclick="quizAnswer(this, 'A', 3)"><div class="option-letter">A</div> A response that reverses the original change</div>
+          <div class="quiz-option" onclick="quizAnswer(this, 'B', 3)"><div class="option-letter">B</div> A response that amplifies the original change</div>
+          <div class="quiz-option" onclick="quizAnswer(this, 'C', 3)"><div class="option-letter">C</div> A response that has no effect</div>
         </div>
         <div class="quiz-feedback" id="qfb3"></div>
       </div>
@@ -269,14 +309,14 @@
       <div class="section-header"><div class="section-icon">🎥</div>
         <div><div class="section-title-text">Online Resources</div><div class="section-subtitle">Curated videos for deeper understanding</div></div>
       </div>
-      <a href="https://www.youtube.com/results?search_query=animal+behavior+biology" target="_blank" rel="noopener" class="resource-card">
+      <a href="https://www.youtube.com/results?search_query=homeostasis+biology+temperature+regulation" target="_blank" rel="noopener" class="resource-card">
         <div class="resource-yt-icon">▶</div>
-        <div><div class="resource-title">Animal Behavior Explained</div><div class="resource-channel">YouTube Search</div></div>
+        <div><div class="resource-title">Homeostasis: Temperature Regulation</div><div class="resource-channel">YouTube Search</div></div>
         <span class="resource-arrow">→</span>
       </a>
-      <a href="https://www.youtube.com/results?search_query=innate+vs+learned+behavior" target="_blank" rel="noopener" class="resource-card">
+      <a href="https://www.youtube.com/results?search_query=negative+feedback+loop+homeostasis" target="_blank" rel="noopener" class="resource-card">
         <div class="resource-yt-icon">▶</div>
-        <div><div class="resource-title">Innate vs Learned Behavior</div><div class="resource-channel">YouTube Search</div></div>
+        <div><div class="resource-title">Negative Feedback Loops Explained</div><div class="resource-channel">YouTube Search</div></div>
         <span class="resource-arrow">→</span>
       </a>
     </div>
@@ -287,16 +327,17 @@
       </div>
       <div class="content-box">
         <ul class="key-points">
-          <li>Animal behavior includes innate (instinctive) and learned behaviors.</li>
-          <li>Types: social, communication, territoriality, migration, courtship.</li>
-          <li>Patterns: fixed action pattern, habituation, conditioning, imprinting, insight learning.</li>
+          <li>Homeostasis maintains a stable internal environment despite external changes.</li>
+          <li>Endotherms generate their own heat; ectotherms rely on external heat sources.</li>
+          <li>Osmoregulation maintains water and salt balance, mainly through the kidneys.</li>
+          <li>Negative feedback reverses changes to keep conditions stable.</li>
         </ul>
       </div>
     </div>
 
     <div class="lesson-nav">
       <a href="lesson-2-4.html" class="btn btn-outline">← Lesson 2.4</a>
-      <a href="lesson-2-6.html" class="btn btn-primary">Next: Lesson 2.6 →</a>
+      <a href="index.html" class="btn btn-primary">Unit 2 Complete →</a>
     </div>
   </main>
 </div>
@@ -304,11 +345,11 @@
 <script>
   fetch('/api/auth/me',{credentials:'include'})
     .then(r=>r.json()).then(d=>{if(!d.user)location.href='/login.html?reason=login_required';}).catch(()=>{});
-  const correct = {1:'B', 2:'A', 3:'A'};
+  const correct = {1:'A', 2:'B', 3:'A'};
   const feedback = {
-    1:{correct:'✓ Correct! Innate behavior is genetically programmed.',wrong:'✗ Wrong. Innate behavior is present from birth.'},
-    2:{correct:'✓ Correct! Migration is seasonal movement.',wrong:'✗ Wrong. Migration is seasonal movement.'},
-    3:{correct:'✓ Correct! Imprinting occurs during a critical period.',wrong:'✗ Wrong. Imprinting is learning during a critical period.'}
+    1:{correct:'✓ Correct! Homeostasis maintains a stable internal environment.',wrong:'✗ Wrong. Homeostasis is about maintaining stability.'},
+    2:{correct:'✓ Correct! Mammals and birds are endotherms.',wrong:'✗ Wrong. Mammals and birds are endotherms.'},
+    3:{correct:'✓ Correct! Negative feedback reverses the original change.',wrong:'✗ Wrong. Negative feedback reverses the change.'}
   };
   const answers = {}; let answered = 0;
   function quizAnswer(el, choice, qNum){
