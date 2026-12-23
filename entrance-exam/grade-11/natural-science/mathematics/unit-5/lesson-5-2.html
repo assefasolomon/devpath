@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 5.2: Probability | Grade 11 Mathematics</title>
+  <link rel="stylesheet" href="../../../../../../css/brand.css">
+  <link rel="stylesheet" href="/css/lesson-responsive.css">
+  <style>
+    body { background: #F8FAFC; font-family: var(--font-sans, system-ui, sans-serif); margin: 0; }
+    .lesson-layout { display: grid; grid-template-columns: 260px 1fr; min-height: calc(100vh - 64px); max-width: 1200px; margin: 0 auto; align-items: start; }
+    .sidebar { background: #fff; border-right: 1px solid var(--border); padding: 1.5rem; position: sticky; top: 64px; max-height: calc(100vh - 64px); overflow-y: auto; }
+    .sidebar-title { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--text-muted); margin-bottom: 1rem; padding-bottom: .75rem; border-bottom: 1px solid var(--border); }
+    .sidebar-section { margin-bottom: 1.25rem; }
+    .sidebar-section-title { font-size: .72rem; font-weight: 700; color: var(--brand-primary); text-transform: uppercase; letter-spacing: .06em; margin-bottom: .5rem; }
+    .sidebar-link { display: flex; align-items: center; gap: 8px; padding: .4rem .5rem; border-radius: var(--radius); font-size: .82rem; color: var(--text-muted); text-decoration: none; cursor: pointer; transition: all var(--transition); border: none; background: none; width: 100%; text-align: left; font-family: var(--font-sans); }
+    .sidebar-link:hover { background: var(--surface-2); color: var(--brand-primary); }
+    .sidebar-link.active { background: var(--brand-light); color: var(--brand-primary); font-weight: 600; }
+    .sidebar-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
+    .lesson-main { padding: 2.5rem 3rem; min-width: 0; overflow-x: hidden; }
+    .breadcrumb { display: flex; align-items: center; gap: 6px; font-size: .78rem; color: var(--text-muted); margin-bottom: 2rem; flex-wrap: wrap; }
+    .breadcrumb a { color: var(--brand-primary); text-decoration: none; }
+    .lesson-header { background: linear-gradient(135deg, #1E3A8A, #2563EB); border-radius: var(--radius-xl); padding: 2rem 2.5rem; margin-bottom: 2.5rem; color: #fff; }
+    .lesson-unit-tag { display: inline-block; background: rgba(255,255,255,.15); font-size: .72rem; font-weight: 700; padding: 3px 12px; border-radius: 999px; margin-bottom: .875rem; letter-spacing: .05em; }
+    .lesson-header h1 { font-size: 1.75rem; font-weight: 900; margin-bottom: .5rem; }
+    .lesson-header p { color: rgba(255,255,255,.75); font-size: .9rem; line-height: 1.7; }
+    .section-block { margin-bottom: 3rem; scroll-margin-top: 80px; }
+    .section-header { display: flex; align-items: center; gap: 10px; margin-bottom: 1.25rem; padding-bottom: .875rem; border-bottom: 2px solid var(--brand-light); }
+    .section-icon { width: 36px; height: 36px; border-radius: var(--radius); background: var(--brand-primary); display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; color: #fff; }
+    .section-title-text { font-size: 1.2rem; font-weight: 800; color: var(--heading); }
+    .section-subtitle { font-size: .78rem; color: var(--text-muted); margin-top: 2px; }
+    .content-box { background: #fff; border: 1px solid var(--border); border-radius: var(--radius-xl); padding: 1.75rem; margin-bottom: 1.25rem; }
+    .definition-box { background: #EFF6FF; border: 1.5px solid #93C5FD; border-left: 5px solid #2563EB; border-radius: var(--radius-xl); padding: 1.25rem 1.5rem; margin-bottom: 1.25rem; }
+    .definition-box .def-label { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: #1D4ED8; margin-bottom: .4rem; }
+    .definition-box p { font-size: .9rem; color: var(--heading); line-height: 1.7; margin: 0; }
+    .note-box { background: #FFFBEB; border: 1px solid #FDE68A; border-left: 5px solid #F59E0B; border-radius: var(--radius-lg); padding: 1rem 1.25rem; margin-bottom: 1.25rem; }
+    .note-box .note-label { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: #92400E; margin-bottom: .4rem; }
+    .note-box p { font-size: .875rem; color: #78350F; line-height: 1.7; margin: 0; }
+    .key-points { list-style: none; padding: 0; margin: .5rem 0; }
+    .key-points li { display: flex; align-items: flex-start; gap: .6rem; padding: .4rem 0; font-size: .875rem; color: var(--text); line-height: 1.7; border-bottom: 1px dashed var(--border); }
+    .key-points li:last-child { border-bottom: none; }
+    .key-points li::before { content: '▸'; color: var(--brand-primary); font-weight: 900; flex-shrink: 0; margin-top: 1px; }
+    .visual-box { background: #F8FAFC; border: 1.5px solid #cbd5e1; border-radius: var(--radius-xl); padding: 1.5rem; margin-bottom: 1.25rem; text-align: center; }
+    .visual-box-title { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: #475569; margin-bottom: 1rem; }
+    .visual-diagram { display: flex; align-items: center; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+    .math-card { background: #fff; border: 1.5px solid var(--border); border-radius: 12px; padding: 1rem; width: 190px; text-align: center; }
+    .math-card-title { font-size: .9rem; font-weight: 800; color: #1D4ED8; margin-bottom: .5rem; }
+    .math-card p { font-size: .8rem; color: var(--text-muted); line-height: 1.5; margin: 0; }
+    .graph-box { background: #fff; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 1rem; display: inline-block; margin-top: 1rem; }
+    .example-box { background: #F0F9FF; border: 1.5px solid #BAE6FD; border-left: 5px solid #0284C7; border-radius: var(--radius-xl); padding: 1.25rem 1.5rem; margin-bottom: 1.25rem; }
+    .example-box .example-label { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: #0369A1; margin-bottom: .4rem; }
+    .example-box p { font-size: .875rem; color: #0C4A6E; line-height: 1.7; margin: 0 0 .5rem 0; }
+    .example-box p:last-child { margin-bottom: 0; }
+    .resource-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius-xl); padding: 1.25rem 1.5rem; display: flex; align-items: center; gap: 1rem; text-decoration: none; color: inherit; transition: all var(--transition); margin-bottom: .875rem; }
+    .resource-card:hover { border-color: #FF0000; box-shadow: 0 4px 12px rgba(255,0,0,.08); transform: translateX(4px); }
+    .resource-yt-icon { width: 44px; height: 44px; border-radius: var(--radius); background: #FF0000; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #fff; font-size: 1.2rem; }
+    .resource-title { font-size: .9rem; font-weight: 700; color: var(--heading); }
+    .resource-channel { font-size: .75rem; color: var(--text-muted); margin-top: 2px; }
+    .resource-arrow { margin-left: auto; color: var(--text-muted); font-size: 1.1rem; flex-shrink: 0; }
+    .quiz-card { background: #fff; border: 1px solid var(--border); border-radius: var(--radius-xl); padding: 1.75rem; margin-bottom: 1rem; }
+    .quiz-num { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--brand-primary); margin-bottom: .5rem; }
+    .quiz-question { font-size: .95rem; font-weight: 700; color: var(--heading); margin-bottom: 1.25rem; line-height: 1.6; }
+    .quiz-options { display: flex; flex-direction: column; gap: .5rem; }
+    .quiz-option { display: flex; align-items: center; gap: .75rem; padding: .75rem 1rem; border: 1.5px solid var(--border); border-radius: var(--radius); cursor: pointer; font-size: .875rem; color: var(--text); }
+    .quiz-option:hover { border-color: var(--brand-accent); background: #EFF6FF; }
+    .quiz-option.correct { border-color: #16A34A; background: #F0FDF4; color: #166534; }
+    .quiz-option.wrong { border-color: #DC2626; background: #FEF2F2; color: #991B1B; }
+    .quiz-option.disabled { cursor: not-allowed; pointer-events: none; }
+    .option-letter { width: 28px; height: 28px; border-radius: 50%; background: var(--surface-2); color: var(--text-muted); display: flex; align-items: center; justify-content: center; font-size: .78rem; font-weight: 700; flex-shrink: 0; }
+    .quiz-option.correct .option-letter { background: #16A34A; color: #fff; }
+    .quiz-option.wrong .option-letter { background: #DC2626; color: #fff; }
+    .quiz-feedback { margin-top: .875rem; padding: .75rem 1rem; border-radius: var(--radius); font-size: .82rem; line-height: 1.6; display: none; }
+    .quiz-feedback.show { display: block; }
+    .quiz-feedback.correct { background: #F0FDF4; border: 1px solid #BBF7D0; color: #166534; }
+    .quiz-feedback.wrong { background: #FEF2F2; border: 1px solid #FECACA; color: #991B1B; }
+    .quiz-score-bar { background: #fff; border: 1.5px solid var(--brand-accent); border-radius: var(--radius-xl); padding: 1.5rem; text-align: center; margin-top: 1.5rem; display: none; }
+    .quiz-score-bar.show { display: block; }
+    .score-num { font-size: 2.5rem; font-weight: 900; color: var(--brand-primary); }
+    .score-label { font-size: .875rem; color: var(--text-muted); margin-top: .25rem; }
+    .lesson-nav { display: flex; justify-content: space-between; align-items: center; padding-top: 2rem; margin-top: 2rem; border-top: 1px solid var(--border); flex-wrap: wrap; gap: 1rem; }
+    @media (max-width: 768px) { .lesson-layout { grid-template-columns: 1fr; } .sidebar { display: none; } .lesson-main { padding: 1.5rem 1rem; } }
+  </style>
+</head>
+<body>
+<nav class="fsh-nav">
+  <a href="../../../../../../index.html" class="fsh-logo">
+    <div class="fsh-logo-icon"><svg viewBox="0 0 24 24" stroke="#fff" fill="none" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+    <div class="fsh-logo-text"><span class="fsh-logo-name">Freelance Skills Hub</span><span class="fsh-logo-tag">Grade 11 - Mathematics</span></div>
+  </a>
+</nav>
+<div class="lesson-layout">
+  <aside class="sidebar">
+    <div class="sidebar-title">Unit 5 · Lesson 2</div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">In this lesson</div>
+      <button class="sidebar-link active" onclick="scrollToId('intro')"><div class="sidebar-dot"></div> Introduction</button>
+      <button class="sidebar-link" onclick="scrollToId('rules')"><div class="sidebar-dot"></div> Probability Rules</button>
+      <button class="sidebar-link" onclick="scrollToId('visuals')"><div class="sidebar-dot"></div> 3 Visual Examples</button>
+      <button class="sidebar-link" onclick="scrollToId('graph')"><div class="sidebar-dot"></div> Graphical Plot</button>
+      <button class="sidebar-link" onclick="scrollToId('quiz')"><div class="sidebar-dot"></div> Quiz (3 Questions)</button>
+      <button class="sidebar-link" onclick="scrollToId('resources')"><div class="sidebar-dot"></div> YouTube Resources</button>
+      <button class="sidebar-link" onclick="scrollToId('summary')"><div class="sidebar-dot"></div> Summary</button>
+    </div>
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Unit 5 Lessons</div>
+      <a href="lesson-5-1.html" class="sidebar-link"><div class="sidebar-dot"></div> L1: Statistics</a>
+      <a href="lesson-5-2.html" class="sidebar-link active"><div class="sidebar-dot"></div> L2: Probability</a>
+    </div>
+  </aside>
+  <main class="lesson-main">
+    <div class="breadcrumb"><a href="../../../../../../index.html">Home</a> › <a href="../index.html">Mathematics</a> › <a href="index.html">Unit 5</a> › Lesson 5.2</div>
+    <div class="lesson-header">
+      <div class="lesson-unit-tag">Unit 5 · Statistics &amp; Probability · MoE Textbook §5.2</div>
+      <h1>Probability</h1>
+      <p>Basic probability, events, mutually exclusive and independent events, and conditional probability.</p>
+    </div>
+
+    <div class="section-block" id="intro">
+      <div class="section-header"><div class="section-icon">🎯</div><div><div class="section-title-text">Introduction</div><div class="section-subtitle">Measuring uncertainty</div></div></div>
+      <div class="content-box">
+        <div class="definition-box">
+          <div class="def-label">📌 Probability</div>
+          <p>Probability is a measure of the likelihood that an event will occur. It is a number between 0 and 1, where 0 means impossible and 1 means certain. For an experiment with equally likely outcomes, P(E) = number of favorable outcomes / total number of outcomes.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-block" id="rules">
+      <div class="section-header"><div class="section-icon">🔢</div><div><div class="section-title-text">Probability Rules</div><div class="section-subtitle">Key formulas and concepts</div></div></div>
+      <div class="content-box">
+        <ul class="key-points">
+          <li><strong>Basic rule:</strong> P(E) = favorable outcomes / total outcomes.</li>
+          <li><strong>Complement:</strong> P(not E) = 1 − P(E).</li>
+          <li><strong>Mutually exclusive events:</strong> P(A or B) = P(A) + P(B) (cannot happen together).</li>
+          <li><strong>Addition rule:</strong> P(A or B) = P(A) + P(B) − P(A and B).</li>
+          <li><strong>Independent events:</strong> P(A and B) = P(A) × P(B).</li>
+          <li><strong>Conditional probability:</strong> P(A | B) = P(A and B) / P(B).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-block" id="visuals">
+      <div class="section-header"><div class="section-icon">📊</div><div><div class="section-title-text">3 Visual Examples</div><div class="section-subtitle">Dice, coins, and cards</div></div></div>
+
+      <div class="visual-box">
+        <div class="visual-box-title">Visual Example 1: Rolling a Die</div>
+        <div class="visual-diagram">
+          <div class="math-card"><div class="math-card-title">Experiment</div><p>Roll a fair 6-sided die</p></div>
+          <div class="math-card"><div class="math-card-title">Event</div><p>Getting a 4</p></div>
+          <div class="math-card"><div class="math-card-title">Probability</div><p>P(4) = 1/6</p></div>
+        </div>
+      </div>
+
+      <div class="visual-box">
+        <div class="visual-box-title">Visual Example 2: Coin Toss</div>
+        <div class="visual-diagram">
+          <div class="math-card"><div class="math-card-title">Experiment</div><p>Toss two coins</p></div>
+          <div class="math-card"><div class="math-card-title">Sample Space</div><p>{HH, HT, TH, TT}</p></div>
+          <div class="math-card"><div class="math-card-title">P(both heads)</div><p>1/4</p></div>
+        </div>
+      </div>
+
+      <div class="visual-box">
+        <div class="visual-box-title">Visual Example 3: Independent Events</div>
+        <div class="visual-diagram">
+          <div class="math-card"><div class="math-card-title">P(A)</div><p>Roll 4 on a die = 1/6</p></div>
+          <div class="math-card"><div class="math-card-title">P(B)</div><p>Flip heads = 1/2</p></div>
+          <div class="math-card"><div class="math-card-title">P(A and B)</div><p>1/6 × 1/2 = 1/12</p></div>
+        </div>
+      </div>
+
+      <div class="example-box">
+        <div class="example-label">🔍 Deep Explanation</div>
+        <p>Probability theory helps us reason about uncertainty. The complement rule is especially useful: sometimes it is easier to calculate the probability that an event does NOT happen and subtract from 1. The addition rule accounts for overlap between events — you must subtract P(A and B) to avoid double counting.</p>
+      </div>
+    </div>
+
+    <div class="section-block" id="graph">
+      <div class="section-header"><div class="section-icon">📈</div><div><div class="section-title-text">Graphical Plot</div><div class="section-subtitle">Probability distribution of rolling a die</div></div></div>
+      <div class="content-box" style="text-align:center">
+        <div class="graph-box">
+          <svg width="360" height="220" viewBox="0 0 360 220" xmlns="http://www.w3.org/2000/svg" style="max-width:100%;height:auto">
+            <!-- Axes -->
+            <line x1="40" y1="180" x2="340" y2="180" stroke="#334155" stroke-width="1.5"/>
+            <line x1="40" y1="20" x2="40" y2="180" stroke="#334155" stroke-width="1.5"/>
+            <!-- Six equal bars for outcomes 1..6: height 120px -->
+            <rect x="55" y="60" width="35" height="120" fill="#2563EB" rx="4"/>
+            <rect x="105" y="60" width="35" height="120" fill="#2563EB" rx="4"/>
+            <rect x="155" y="60" width="35" height="120" fill="#2563EB" rx="4"/>
+            <rect x="205" y="60" width="35" height="120" fill="#2563EB" rx="4"/>
+            <rect x="255" y="60" width="35" height="120" fill="#2563EB" rx="4"/>
+            <rect x="305" y="60" width="35" height="120" fill="#2563EB" rx="4"/>
+            <!-- Labels -->
+            <text x="72" y="195" font-size="12" fill="#475569">1</text>
+            <text x="122" y="195" font-size="12" fill="#475569">2</text>
+            <text x="172" y="195" font-size="12" fill="#475569">3</text>
+            <text x="222" y="195" font-size="12" fill="#475569">4</text>
+            <text x="272" y="195" font-size="12" fill="#475569">5</text>
+            <text x="322" y="195" font-size="12" fill="#475569">6</text>
+            <text x="10" y="30" font-size="11" fill="#64748b">P(x)</text>
+            <text x="120" y="18" font-size="11" fill="#64748b">Uniform distribution: P = 1/6 each</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-block" id="quiz">
+      <div class="section-header"><div class="section-icon">📝</div><div><div class="section-title-text">Lesson Quiz</div><div class="section-subtitle">3 questions</div></div></div>
+      <div class="quiz-card">
+        <div class="quiz-num">Question 1</div>
+        <div class="quiz-question">What is the probability of getting heads when flipping a fair coin?</div>
+        <div class="quiz-options">
+          <div class="quiz-option" onclick="quizAnswer(this, 'A', 1)"><div class="option-letter">A</div> 1/2</div>
+          <div class="quiz-option" onclick="quizAnswer(this, 'B', 1)"><div class="option-letter">B</div> 1/4</div>
+          <div class="quiz-option" onclick="quizAnswer(this, 'C', 1)"><div class="option-letter">C</div> 1</div>
+        </div>
+        <div class="quiz-feedback" id="qfb1"></div>
+      </div>
+      <div class="quiz-card">
+        <div class="quiz-num">Question 2</div>
+        <div class="quiz-question">What is P(not E) if P(E) = 0.3?</div>
+        <div class="quiz-options">
+          <div class="quiz-option" onclick="quizAnswer(this, 'A', 2)"><div class="option-letter">A</div> 0.3</div>
+          <div class="quiz-option" onclick="quizAnswer(this, 'B', 2)"><div class="option-letter">B</div> 0.7</div>
+          <div class="quiz-option" onclick="quizAnswer(this, 'C', 2)"><div class="option-letter">C</div> 1.3</div>
+        </div>
+        <div class="quiz-feedback" id="qfb2"></div>
+      </div>
+      <div class="quiz-card">
+        <div class="quiz-num">Question 3</div>
+        <div class="quiz-question">If A and B are independent with P(A) = 1/3 and P(B) = 1/4, what is P(A and B)?</div>
+        <div class="quiz-options">
+          <div class="quiz-option" onclick="quizAnswer(this, 'A', 3)"><div class="option-letter">A</div> 1/12</div>
+          <div class="quiz-option" onclick="quizAnswer(this, 'B', 3)"><div class="option-letter">B</div> 7/12</div>
+          <div class="quiz-option" onclick="quizAnswer(this, 'C', 3)"><div class="option-letter">C</div> 1/7</div>
+        </div>
+        <div class="quiz-feedback" id="qfb3"></div>
+      </div>
+      <div class="quiz-score-bar" id="quiz-score"><div class="score-num" id="score-num">0 / 3</div><div class="score-label" id="score-label">Complete all 3 questions to see your score.</div></div>
+    </div>
+
+    <div class="section-block" id="resources">
+      <div class="section-header"><div class="section-icon">🎥</div><div><div class="section-title-text">YouTube Resources</div><div class="section-subtitle">Additional video explanations</div></div></div>
+      <a href="https://www.youtube.com/results?search_query=basic+probability+rules+events" target="_blank" rel="noopener" class="resource-card">
+        <div class="resource-yt-icon">▶</div>
+        <div><div class="resource-title">Basic Probability Rules</div><div class="resource-channel">YouTube Search</div></div>
+        <span class="resource-arrow">→</span>
+      </a>
+      <a href="https://www.youtube.com/results?search_query=independent+mutually+exclusive+events+probability" target="_blank" rel="noopener" class="resource-card">
+        <div class="resource-yt-icon">▶</div>
+        <div><div class="resource-title">Independent and Mutually Exclusive Events</div><div class="resource-channel">YouTube Search</div></div>
+        <span class="resource-arrow">→</span>
+      </a>
+    </div>
+
+    <div class="section-block" id="summary">
+      <div class="section-header"><div class="section-icon">✅</div><div><div class="section-title-text">Summary</div><div class="section-subtitle">Key takeaways</div></div></div>
+      <div class="content-box">
+        <ul class="key-points">
+          <li>Probability = favorable outcomes / total outcomes.</li>
+          <li>P(not E) = 1 − P(E).</li>
+          <li>For independent events: P(A and B) = P(A) × P(B).</li>
+          <li>For mutually exclusive events: P(A or B) = P(A) + P(B).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="lesson-nav">
+      <a href="lesson-5-1.html" class="btn btn-outline">← Lesson 5.1</a>
+      <a href="index.html" class="btn btn-primary">Unit 5 Complete →</a>
+    </div>
+  </main>
+</div>
+<script>
+  const correct = {1:'A', 2:'B', 3:'A'};
+  const feedback = {
+    1:{correct:'✓ Correct! There are 2 equally likely outcomes, so P = 1/2.',wrong:'✗ Wrong. P(heads) = 1/2.'},
+    2:{correct:'✓ Correct! P(not E) = 1 − 0.3 = 0.7.',wrong:'✗ Wrong. Use the complement rule.'},
+    3:{correct:'✓ Correct! P(A and B) = 1/3 × 1/4 = 1/12.',wrong:'✗ Wrong. Multiply probabilities for independent events.'}
+  };
+  const answers = {}; let answered = 0;
+  function quizAnswer(el, choice, qNum){
+    if(answers[qNum]) return; answers[qNum] = choice; answered++;
+    const opts = el.parentElement.querySelectorAll('.quiz-option');
+    const correct_letter = correct[qNum]; const letters = ['A','B','C','D'];
+    opts.forEach((o,i)=>{ o.classList.add('disabled'); if(letters[i] === correct_letter) o.classList.add('correct'); else if(letters[i] === choice && choice !== correct_letter) o.classList.add('wrong'); });
+    const fb = document.getElementById('qfb'+qNum); const ok = choice === correct_letter;
+    fb.textContent = ok ? feedback[qNum].correct : feedback[qNum].wrong;
+    fb.className = 'quiz-feedback show ' + (ok ? 'correct' : 'wrong');
+    if(answered === 3){ const score = Object.keys(answers).filter(q => answers[q] === correct[q]).length; const bar = document.getElementById('quiz-score'); bar.classList.add('show'); document.getElementById('score-num').textContent = score + ' / 3'; document.getElementById('score-label').textContent = score === 3 ? '🎉 Perfect!' : '👍 Good - review the lesson notes.'; }
+  }
+  function scrollToId(id){ document.getElementById(id).scrollIntoView({behavior:'smooth', block:'start'}); }
+</script>
+</body>
+</html>
