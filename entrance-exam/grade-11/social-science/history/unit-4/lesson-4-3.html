@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 4.3: International Migrations | Grade 11 History</title>
+  <link rel="stylesheet" href="../../../../../../css/brand.css">
+  <style>
+    body { background: #F8FAFC; font-family: var(--font-sans, system-ui, sans-serif); margin: 0; }
+    .wrap { max-width: 800px; margin: 0 auto; padding: 2rem; }
+    .hero { background: linear-gradient(135deg, #78350F, #B45309); color: #fff; border-radius: 16px; padding: 1.75rem 2rem; margin-bottom: 2rem; }
+    .hero h1 { font-size: 1.6rem; font-weight: 900; margin: 0 0 .4rem; }
+    .hero p { color: rgba(255,255,255,.8); margin: 0; font-size: .9rem; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.5rem; margin-bottom: 1.25rem; }
+    h2 { font-size: 1.1rem; font-weight: 800; color: #0f172a; margin: 0 0 .75rem; }
+    ul { margin: 0; padding-left: 1.25rem; }
+    li { font-size: .92rem; line-height: 1.8; color: #334155; }
+    .diagram { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin: .5rem 0; }
+    .box { background: #F8FAFC; border: 1px solid #cbd5e1; border-radius: 10px; padding: .9rem 1.1rem; text-align: center; min-width: 150px; }
+    .box strong { display: block; font-size: .85rem; color: #92400E; margin-bottom: .25rem; }
+    .box span { font-size: .8rem; color: #64748b; }
+    .q { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.25rem; margin-bottom: 1rem; }
+    .q .num { font-size: .7rem; font-weight: 700; color: #B45309; letter-spacing: .05em; margin-bottom: .4rem; }
+    .q .text { font-weight: 700; color: #0f172a; margin-bottom: .75rem; font-size: .92rem; }
+    .opt { border: 1.5px solid #e2e8f0; border-radius: 8px; padding: .6rem .9rem; margin-bottom: .4rem; cursor: pointer; font-size: .88rem; }
+    .opt:hover { background: #FFFBEB; }
+    .opt.ok { border-color: #16A34A; background: #F0FDF4; }
+    .opt.bad { border-color: #DC2626; background: #FEF2F2; }
+    .fb { display: none; margin-top: .5rem; font-size: .82rem; }
+    .fb.show { display: block; }
+    .fb.ok { color: #166534; }
+    .fb.bad { color: #991B1B; }
+    .nav { display: flex; justify-content: space-between; margin-top: 2rem; gap: 1rem; flex-wrap: wrap; }
+    .nav a { padding: .7rem 1.4rem; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: .9rem; }
+    .outline { background: #fff; border: 1.5px solid #B45309; color: #B45309; }
+    .primary { background: #B45309; color: #fff; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>International Migrations</h1>
+    <p>Unit 4 · Lesson 4.3 — Global migration patterns in history</p>
+  </div>
+
+  <div class="card">
+    <h2>Key facts</h2>
+    <ul>
+      <li><strong>Push factors:</strong> Conditions that drive people away — poverty, war, famine, persecution.</li>
+      <li><strong>Pull factors:</strong> Conditions that attract people — jobs, land, freedom, safety.</li>
+      <li><strong>Major historical migrations:</strong> The Atlantic migrations (16th–19th centuries), the Irish famine migration, and post-war migrations.</li>
+      <li><strong>Effects:</strong> Migration has shaped cultures, economies, and societies worldwide.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>At a glance</h2>
+    <div class="diagram">
+      <div class="box"><strong>Push</strong><span>War, poverty</span></div>
+      <div class="box"><strong>Pull</strong><span>Jobs, land</span></div>
+      <div class="box"><strong>Atlantic</strong><span>16th–19th c.</span></div>
+      <div class="box"><strong>Effects</strong><span>Culture, economy</span></div>
+    </div>
+  </div>
+
+  <div class="q" id="q1">
+    <div class="num">QUESTION 1</div>
+    <div class="text">Which is a push factor for migration?</div>
+    <div class="opt" onclick="ans(this,'q1','A','A')">A. War and poverty</div>
+    <div class="opt" onclick="ans(this,'q1','B','A')">B. Available jobs</div>
+    <div class="opt" onclick="ans(this,'q1','C','A')">C. Better schools</div>
+    <div class="fb" id="fb1"></div>
+  </div>
+
+  <div class="q" id="q2">
+    <div class="num">QUESTION 2</div>
+    <div class="text">Which is a pull factor for migration?</div>
+    <div class="opt" onclick="ans(this,'q2','A','A')">A. Job opportunities</div>
+    <div class="opt" onclick="ans(this,'q2','B','A')">B. Famine</div>
+    <div class="opt" onclick="ans(this,'q2','C','A')">C. Persecution</div>
+    <div class="fb" id="fb2"></div>
+  </div>
+
+  <div class="q" id="q3">
+    <div class="num">QUESTION 3</div>
+    <div class="text">What was one major historical migration?</div>
+    <div class="opt" onclick="ans(this,'q3','A','A')">A. The Atlantic migrations (16th–19th centuries)</div>
+    <div class="opt" onclick="ans(this,'q3','B','A')">B. The building of the pyramids</div>
+    <div class="opt" onclick="ans(this,'q3','C','A')">C. The invention of writing</div>
+    <div class="fb" id="fb3"></div>
+  </div>
+
+  <div class="nav">
+    <a href="lesson-4-2.html" class="outline">← Lesson 4.2</a>
+    <a href="lesson-4-4.html" class="primary">Next: Lesson 4.4 →</a>
+  </div>
+</div>
+<script>
+function ans(el, qid, choice, correct){
+  const box = document.getElementById(qid);
+  if (box.dataset.done) return;
+  box.dataset.done = "1";
+  const opts = box.querySelectorAll('.opt');
+  opts.forEach(o => { o.style.pointerEvents = 'none'; if (o.textContent.trim().startsWith(correct + '.')) o.classList.add('ok'); });
+  if (choice !== correct) el.classList.add('bad');
+  const fb = document.getElementById('fb' + qid.replace('q',''));
+  fb.textContent = choice === correct ? '✓ Correct!' : '✗ Correct answer: ' + correct;
+  fb.className = 'fb show ' + (choice === correct ? 'ok' : 'bad');
+}
+</script>
+</body>
+</html>
