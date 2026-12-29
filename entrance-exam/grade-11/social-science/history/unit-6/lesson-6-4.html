@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 6.4: The Legitimate Trade | Grade 11 History</title>
+  <link rel="stylesheet" href="../../../../../../css/brand.css">
+  <style>
+    body { background: #F8FAFC; font-family: var(--font-sans, system-ui, sans-serif); margin: 0; }
+    .wrap { max-width: 800px; margin: 0 auto; padding: 2rem; }
+    .hero { background: linear-gradient(135deg, #78350F, #B45309); color: #fff; border-radius: 16px; padding: 1.75rem 2rem; margin-bottom: 2rem; }
+    .hero h1 { font-size: 1.6rem; font-weight: 900; margin: 0 0 .4rem; }
+    .hero p { color: rgba(255,255,255,.8); margin: 0; font-size: .9rem; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.5rem; margin-bottom: 1.25rem; }
+    h2 { font-size: 1.1rem; font-weight: 800; color: #0f172a; margin: 0 0 .75rem; }
+    ul { margin: 0; padding-left: 1.25rem; }
+    li { font-size: .92rem; line-height: 1.8; color: #334155; }
+    .diagram { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin: .5rem 0; }
+    .box { background: #F8FAFC; border: 1px solid #cbd5e1; border-radius: 10px; padding: .9rem 1.1rem; text-align: center; min-width: 150px; }
+    .box strong { display: block; font-size: .85rem; color: #92400E; margin-bottom: .25rem; }
+    .box span { font-size: .8rem; color: #64748b; }
+    .q { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.25rem; margin-bottom: 1rem; }
+    .q .num { font-size: .7rem; font-weight: 700; color: #B45309; letter-spacing: .05em; margin-bottom: .4rem; }
+    .q .text { font-weight: 700; color: #0f172a; margin-bottom: .75rem; font-size: .92rem; }
+    .opt { border: 1.5px solid #e2e8f0; border-radius: 8px; padding: .6rem .9rem; margin-bottom: .4rem; cursor: pointer; font-size: .88rem; }
+    .opt:hover { background: #FFFBEB; }
+    .opt.ok { border-color: #16A34A; background: #F0FDF4; }
+    .opt.bad { border-color: #DC2626; background: #FEF2F2; }
+    .fb { display: none; margin-top: .5rem; font-size: .82rem; }
+    .fb.show { display: block; }
+    .fb.ok { color: #166534; }
+    .fb.bad { color: #991B1B; }
+    .nav { display: flex; justify-content: space-between; margin-top: 2rem; gap: 1rem; flex-wrap: wrap; }
+    .nav a { padding: .7rem 1.4rem; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: .9rem; }
+    .outline { background: #fff; border: 1.5px solid #B45309; color: #B45309; }
+    .primary { background: #B45309; color: #fff; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>The Legitimate Trade</h1>
+    <p>Unit 6 · Lesson 6.4 — African exports after the abolition of the slave trade</p>
+  </div>
+
+  <div class="card">
+    <h2>Key facts</h2>
+    <ul>
+      <li><strong>"Legitimate trade"</strong> refers to African trade in goods other than slaves, after the abolition of the slave trade.</li>
+      <li>Major exports: <strong>palm oil, ivory, rubber, gold, and timber</strong>.</li>
+      <li>It grew mainly in <strong>West and Central Africa</strong> in the 19th century.</li>
+      <li>European traders set up coastal trading posts.</li>
+      <li>Legitimate trade helped European powers later move into <strong>colonial control</strong>.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>At a glance</h2>
+    <div class="diagram">
+      <div class="box"><strong>Goods</strong><span>Palm oil, ivory</span></div>
+      <div class="box"><strong>Region</strong><span>West &amp; Central Africa</span></div>
+      <div class="box"><strong>Period</strong><span>19th century</span></div>
+      <div class="box"><strong>Result</strong><span>Colonial expansion</span></div>
+    </div>
+  </div>
+
+  <div class="q" id="q1">
+    <div class="num">QUESTION 1</div>
+    <div class="text">What does "legitimate trade" refer to?</div>
+    <div class="opt" onclick="ans(this,'q1','A','A')">A. Trade in goods other than slaves</div>
+    <div class="opt" onclick="ans(this,'q1','B','A')">B. Trade in slaves only</div>
+    <div class="opt" onclick="ans(this,'q1','C','A')">C. Trade in European manufactured goods</div>
+    <div class="fb" id="fb1"></div>
+  </div>
+
+  <div class="q" id="q2">
+    <div class="num">QUESTION 2</div>
+    <div class="text">Which of the following was a major legitimate trade export?</div>
+    <div class="opt" onclick="ans(this,'q2','A','A')">A. Palm oil</div>
+    <div class="opt" onclick="ans(this,'q2','B','A')">B. Cuneiform tablets</div>
+    <div class="opt" onclick="ans(this,'q2','C','A')">C. Silk</div>
+    <div class="fb" id="fb2"></div>
+  </div>
+
+  <div class="q" id="q3">
+    <div class="num">QUESTION 3</div>
+    <div class="text">What did legitimate trade help pave the way for?</div>
+    <div class="opt" onclick="ans(this,'q3','A','A')">A. European colonial expansion</div>
+    <div class="opt" onclick="ans(this,'q3','B','A')">B. The end of African states</div>
+    <div class="opt" onclick="ans(this,'q3','C','A')">C. The Industrial Revolution in Africa</div>
+    <div class="fb" id="fb3"></div>
+  </div>
+
+  <div class="nav">
+    <a href="lesson-6-3.html" class="outline">← Lesson 6.3</a>
+    <a href="lesson-6-5.html" class="primary">Next: Lesson 6.5 →</a>
+  </div>
+</div>
+<script>
+function ans(el, qid, choice, correct){
+  const box = document.getElementById(qid);
+  if (box.dataset.done) return;
+  box.dataset.done = "1";
+  const opts = box.querySelectorAll('.opt');
+  opts.forEach(o => { o.style.pointerEvents = 'none'; if (o.textContent.trim().startsWith(correct + '.')) o.classList.add('ok'); });
+  if (choice !== correct) el.classList.add('bad');
+  const fb = document.getElementById('fb' + qid.replace('q',''));
+  fb.textContent = choice === correct ? '✓ Correct!' : '✗ Correct answer: ' + correct;
+  fb.className = 'fb show ' + (choice === correct ? 'ok' : 'bad');
+}
+</script>
+</body>
+</html>
