@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lesson 5.5: Trade Policies | Grade 11 Economics</title>
+  <link rel="stylesheet" href="../../../../../../css/brand.css">
+  <style>
+    body { background: #F8FAFC; font-family: var(--font-sans, system-ui, sans-serif); margin: 0; }
+    .wrap { max-width: 800px; margin: 0 auto; padding: 2rem; }
+    .hero { background: linear-gradient(135deg, #0F766E, #0D9488); color: #fff; border-radius: 16px; padding: 1.75rem 2rem; margin-bottom: 2rem; }
+    .hero h1 { font-size: 1.6rem; font-weight: 900; margin: 0 0 .4rem; }
+    .hero p { color: rgba(255,255,255,.8); margin: 0; font-size: .9rem; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.5rem; margin-bottom: 1.25rem; }
+    h2 { font-size: 1.1rem; font-weight: 800; color: #0f172a; margin: 0 0 .75rem; }
+    ul { margin: 0; padding-left: 1.25rem; }
+    li { font-size: .92rem; line-height: 1.8; color: #334155; }
+    .diagram { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin: .5rem 0; }
+    .box { background: #F8FAFC; border: 1px solid #cbd5e1; border-radius: 10px; padding: .9rem 1.1rem; text-align: center; min-width: 150px; }
+    .box strong { display: block; font-size: .85rem; color: #0F766E; margin-bottom: .25rem; }
+    .box span { font-size: .8rem; color: #64748b; }
+    .q { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.25rem; margin-bottom: 1rem; }
+    .q .num { font-size: .7rem; font-weight: 700; color: #0F766E; letter-spacing: .05em; margin-bottom: .4rem; }
+    .q .text { font-weight: 700; color: #0f172a; margin-bottom: .75rem; font-size: .92rem; }
+    .opt { border: 1.5px solid #e2e8f0; border-radius: 8px; padding: .6rem .9rem; margin-bottom: .4rem; cursor: pointer; font-size: .88rem; }
+    .opt:hover { background: #F0FDFA; }
+    .opt.ok { border-color: #16A34A; background: #F0FDF4; }
+    .opt.bad { border-color: #DC2626; background: #FEF2F2; }
+    .fb { display: none; margin-top: .5rem; font-size: .82rem; }
+    .fb.show { display: block; }
+    .fb.ok { color: #166534; }
+    .fb.bad { color: #991B1B; }
+    .nav { display: flex; justify-content: space-between; margin-top: 2rem; gap: 1rem; flex-wrap: wrap; }
+    .nav a { padding: .7rem 1.4rem; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: .9rem; }
+    .outline { background: #fff; border: 1.5px solid #0F766E; color: #0F766E; }
+    .primary { background: #0F766E; color: #fff; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <h1>Trade Policies</h1>
+    <p>Unit 5 · Lesson 5.5 — Tariffs, quotas, and trade liberalization</p>
+  </div>
+
+  <div class="card">
+    <h2>Key facts</h2>
+    <ul>
+      <li><strong>Trade policy</strong> refers to government actions that influence international trade.</li>
+      <li><strong>Protectionism</strong> uses tariffs, quotas, and subsidies to shield domestic industries.</li>
+      <li>A <strong>tariff</strong> is a tax on imported goods; a <strong>quota</strong> is a limit on the quantity imported.</li>
+      <li><strong>Trade liberalization</strong> reduces barriers to encourage free trade.</li>
+      <li>Policies aim to balance <strong>domestic protection</strong> with the benefits of trade.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>At a glance</h2>
+    <div class="diagram">
+      <div class="box"><strong>Tariff</strong><span>Tax on imports</span></div>
+      <div class="box"><strong>Quota</strong><span>Quantity limit</span></div>
+      <div class="box"><strong>Subsidy</strong><span>Support domestic firms</span></div>
+      <div class="box"><strong>Liberalization</strong><span>Fewer barriers</span></div>
+    </div>
+  </div>
+
+  <div class="q" id="q1">
+    <div class="num">QUESTION 1</div>
+    <div class="text">A tariff is:</div>
+    <div class="opt" onclick="ans(this,'q1','A','A')">A. A tax on imported goods</div>
+    <div class="opt" onclick="ans(this,'q1','B','A')">B. A limit on imported quantity</div>
+    <div class="opt" onclick="ans(this,'q1','C','A')">C. A subsidy to exporters</div>
+    <div class="fb" id="fb1"></div>
+  </div>
+
+  <div class="q" id="q2">
+    <div class="num">QUESTION 2</div>
+    <div class="text">A quota is:</div>
+    <div class="opt" onclick="ans(this,'q2','A','A')">A. A limit on the quantity imported</div>
+    <div class="opt" onclick="ans(this,'q2','B','A')">B. A tax on imports</div>
+    <div class="opt" onclick="ans(this,'q2','C','A')">C. A type of exchange rate</div>
+    <div class="fb" id="fb2"></div>
+  </div>
+
+  <div class="q" id="q3">
+    <div class="num">QUESTION 3</div>
+    <div class="text">Trade liberalization means:</div>
+    <div class="opt" onclick="ans(this,'q3','A','A')">A. Reducing barriers to trade</div>
+    <div class="opt" onclick="ans(this,'q3','B','A')">B. Increasing tariffs</div>
+    <div class="opt" onclick="ans(this,'q3','C','A')">C. Banning all imports</div>
+    <div class="fb" id="fb3"></div>
+  </div>
+
+  <div class="nav">
+    <a href="lesson-5-4.html" class="outline">← Lesson 5.4</a>
+    <a href="lesson-5-6.html" class="primary">Next: Lesson 5.6 →</a>
+  </div>
+</div>
+<script>
+function ans(el, qid, choice, correct){
+  const box = document.getElementById(qid);
+  if (box.dataset.done) return;
+  box.dataset.done = "1";
+  const opts = box.querySelectorAll('.opt');
+  opts.forEach(o => { o.style.pointerEvents = 'none'; if (o.textContent.trim().startsWith(correct + '.')) o.classList.add('ok'); });
+  if (choice !== correct) el.classList.add('bad');
+  const fb = document.getElementById('fb' + qid.replace('q',''));
+  fb.textContent = choice === correct ? '✓ Correct!' : '✗ Correct answer: ' + correct;
+  fb.className = 'fb show ' + (choice === correct ? 'ok' : 'bad');
+}
+</script>
+</body>
+</html>
